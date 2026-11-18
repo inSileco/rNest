@@ -18,6 +18,6 @@
 #' @importFrom tcltk tkscrollbar tkselection.clear tkselection.set tkset
 #' @importFrom tcltk `tktitle<-` tk_choose.files tktoplevel tkwm.geometry
 #' @importFrom tcltk tkwm.resizable tkyview
-#' @importFrom utils data flush.console head tail write.table
+#' @importFrom utils flush.console head tail write.table
 ## usethis namespace: end
 NULL

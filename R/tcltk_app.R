@@ -12,11 +12,12 @@
 #' Information on how to use the interface is partly contained in the different
 #' menus and buttons.
 #'
-#' When using the `rNest` function, the NestWatch data
-#' ([nestwatch]) is called first, then nesting parameters
-#' ([nestingparameters]) and bird groupings
-#' ([birdgroupings]) and finally the user interface appears with
-#' its different menus. Both functions use the `rNest_tcltk` function
+#' The interface uses the datasets of the package: the NestWatch data
+#' ([nestwatch]), the nesting parameters ([nestingparameters]), the bird
+#' groupings ([birdgroupings]), the ecodistricts ([ecodistrictscsv]), and the
+#' predictions ([predictions], [specodistricts]). They are read from the
+#' package (`rNest::nestwatch`, ...) and no longer copied to the global
+#' environment. Both functions use the `rNest_tcltk` function
 #' internal to the package.
 #'
 #' @return Opens the tcltk interface of rNest
@@ -46,13 +47,7 @@ rNest_tcltk <- function(lang = "en") {
   )
   cat("\n  ", msg$loadingmsglabl, "\n")
   flush.console()
-  data(nestwatch, package = "rNest")
-  data(nestingparameters, package = "rNest")
-  data(birdgroupings, package = "rNest")
-  data(ecodistrictscsv, package = "rNest")
-  data(predictions, package = "rNest")
-  data(specodistricts, package = "rNest")
-  ecodistricts <- build_ecodistricts(ecodistrictscsv)
+  ecodistricts <- build_ecodistricts(rNest::ecodistrictscsv)
   tk.nesting.calendar(ecodistricts = ecodistricts, lang = lang)
 }
 
@@ -72,8 +67,8 @@ tk.nesting.calendar <- function(
   assign("rejected_status", FALSE, envir = rnest)
   n <- 6
   groups <- species_groups()
-  d <- nestwatch
-  sg <- birdgroupings
+  d <- rNest::nestwatch
+  sg <- rNest::birdgroupings
   sg <- sg |>
     dplyr::select(dplyr::all_of(c(
       "Species_ID",
@@ -1633,7 +1628,7 @@ app_mapeco <- function(app) {
   plot_layer(
     app$ecodistricts[w, ],
     col = ifelse(
-      !(app$ecodistricts$ecodistrict[w] %in% predictions$ecodistrict),
+      !(app$ecodistricts$ecodistrict[w] %in% rNest::predictions$ecodistrict),
       gray(0.9),
       "lightgoldenrod"
     ),
@@ -1659,8 +1654,8 @@ app_mapsp <- function(app) {
     return()
   }
   w <- app$ecodistricts$ecodistrict %in%
-    specodistricts$ecodis[specodistricts[, which(
-      names(specodistricts) == l$sp[1]
+    rNest::specodistricts$ecodis[rNest::specodistricts[, which(
+      names(rNest::specodistricts) == l$sp[1]
     )]]
   if (any(w)) {
     x11()
@@ -1695,8 +1690,8 @@ app_mapspbackground <- function(app, warnsp = TRUE) {
     tk_info(app$list_lang$tkmb8)
   }
   w <- app$ecodistricts$ecodistrict %in%
-    specodistricts$ecodis[specodistricts[, which(
-      names(specodistricts) == l$sp[1]
+    rNest::specodistricts$ecodis[rNest::specodistricts[, which(
+      names(rNest::specodistricts) == l$sp[1]
     )]]
   if (any(w)) {
     plot_layer(app$ecodistricts[w, ], col = "grey85", add = TRUE)
@@ -1838,7 +1833,7 @@ app_calendarpred <- function(app) {
       tk_info(app$list_lang$tkmb14)
       return()
     }
-    if (!any(l$sp %in% predictions$species_code)) {
+    if (!any(l$sp %in% rNest::predictions$species_code)) {
       tk_info(app$list_lang$tkmb15)
       return()
     }
@@ -1856,12 +1851,12 @@ app_calendarpred <- function(app) {
       return()
     }
   }
-  if (!any(predictions[, "ecodistrict"] %in% leco)) {
+  if (!any(rNest::predictions[, "ecodistrict"] %in% leco)) {
     tk_info(app$list_lang$tkmb17)
     return()
   }
   cal <- nesting.pred(
-    predictions,
+    rNest::predictions,
     leco,
     lgro,
     order.by = tclvalue(app$ordercal)
@@ -2563,7 +2558,7 @@ app_relistsp <- function(app, sg, lg) {
   temp <- apply(temp, 1, all)
   subsp <- sg[, 1][sg[, 1] %in% sg[temp, 1]]
   if (get("predict", envir = app$rnest)) {
-    subsp <- subsp[subsp %in% predictions$species_code]
+    subsp <- subsp[subsp %in% rNest::predictions$species_code]
   } else {
     subsp <- subsp[subsp %in% app$d$species_code]
   }
@@ -2894,7 +2889,7 @@ tk.single.nest <- function(list_lang) {
   valeur2 <- tkentry(tt, width = 10, textvariable = tclVar(""))
   valeur3 <- tkentry(tt, width = 10, textvariable = tclVar(""))
   name1 <- tkentry(tt, width = 20, textvariable = tclVar(""))
-  d <- nestwatch
+  d <- rNest::nestwatch
 
   # add button to print raw data or not
   but1 <- function() {

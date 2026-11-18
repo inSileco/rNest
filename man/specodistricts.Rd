@@ -387,7 +387,7 @@ A data frame with 1021 rows and 374 variables:
 ...
 }
 \usage{
-data(specodistricts)
+specodistricts
 }
 \description{
 Species ecodistricts association
@@ -396,7 +396,7 @@ Species ecodistricts association
 ...
 }
 \examples{
-data(specodistricts)
+head(rNest::specodistricts)
 }
 \references{
 ...

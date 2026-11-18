@@ -32,7 +32,7 @@ expect_reference <- function(object, expected) {
   }
 }
 
-pr <- get(data(predictions, package = "rNest", envir = environment()))
+pr <- rNest::predictions
 
 test_that("chronology() gives the results of R 3.2.0", {
   skip_if(is.null(ref), "reference results not installed")

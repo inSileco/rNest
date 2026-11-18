@@ -20,7 +20,7 @@ A data frame with 928874 rows and 7 variables:
 ...
 }
 \usage{
-data(ecodistrictscsv)
+ecodistrictscsv
 }
 \description{
 Ecodistricts database
@@ -29,7 +29,7 @@ Ecodistricts database
 ...
 }
 \examples{
-data(ecodistrictscsv)
+head(rNest::ecodistrictscsv)
 }
 \references{
 ...

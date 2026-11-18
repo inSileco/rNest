@@ -17,7 +17,7 @@ A data frame with 239074 rows and 4 variables:
 ...
 }
 \usage{
-data(predictions)
+predictions
 }
 \description{
 Model predictions
@@ -26,7 +26,7 @@ Model predictions
 ...
 }
 \examples{
-data(predictions)
+head(rNest::predictions)
 }
 \references{
 ...

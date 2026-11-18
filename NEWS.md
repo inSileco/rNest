@@ -12,6 +12,11 @@
 * data.table and plyr are replaced by dplyr and tibble (with the native
   pipe and the `.data` pronoun). Results are unchanged and are still returned
   as data frames.
+* Datasets are lazy-loaded (`LazyData: true`) and the package reads them as
+  `rNest::nestwatch`, `rNest::nestingparameters`, etc. `chronology()` and
+  `active.nest()` with `nparam = NULL` now use the package's
+  `nestingparameters` instead of a copy in the global environment, and
+  `rNest()`/`rNid()` no longer load the datasets into the global environment.
 
 
 

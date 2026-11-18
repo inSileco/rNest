@@ -28,7 +28,7 @@ A data frame with 7 rows and 15 variables:
 To be described
 }
 \usage{
-data(nestingparameters)
+nestingparameters
 }
 \description{
 Nesting parameters of birds nesting in Canada

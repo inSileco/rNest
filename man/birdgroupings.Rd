@@ -62,7 +62,7 @@ A data frame with 436 rows and 49 variables:
 To be described
 }
 \usage{
-data(birdgroupings)
+birdgroupings
 }
 \description{
 Displays several characteristics of birds breeding in Canada.

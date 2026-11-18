@@ -221,7 +221,7 @@ active.nest <- function(
   if (!is.null(nparam)) {
     species <- nparam
   } else {
-    species <- nestingparameters
+    species <- rNest::nestingparameters
   }
 
   if (!all(unique(d$species_code) %in% species$species_code)) {

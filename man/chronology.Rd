@@ -73,11 +73,7 @@ Used to estimate the nesting chronology from observations to a single nest.
 }
 \details{
 When no nesting parameters are available ( \code{nparam = NULL} ), nesting
-parameters from the database \link{nestingparameters} can be used. In
-this case, the database has to be made available in the global environment
-by typing \code{data(nestingparameters)} in the console (see function
-\code{\link[utils:data]{utils::data()}}). The \code{\link[=rNest]{rNest()}} function will also make the
-nesting parameters available in the global environment.
+parameters from the database \link{nestingparameters} are used.
 }
 \note{
 In general, the \code{\link[=active.nest]{active.nest()}} function should be used

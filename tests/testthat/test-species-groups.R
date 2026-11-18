@@ -1,5 +1,5 @@
 groups <- rNest:::species_groups()
-bg <- get(data(birdgroupings, package = "rNest", envir = environment()))
+bg <- rNest::birdgroupings
 
 test_that("species groupings are read with their types", {
   expect_equal(

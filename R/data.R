@@ -81,7 +81,7 @@
 #' @references ...
 #' @source ...
 #' @examples
-#' data(ecodistrictscsv)
+#' head(rNest::ecodistrictscsv)
 "ecodistrictscsv"
 
 #' Canadian Bird Nesting Parameters
@@ -191,7 +191,7 @@
 #' @references ...
 #' @source ...
 #' @examples
-#' data(predictions)
+#' head(rNest::predictions)
 "predictions"
 
 #' Species ranges
@@ -580,5 +580,5 @@
 #' @references ...
 #' @source ...
 #' @examples
-#' data(specodistricts)
+#' head(rNest::specodistricts)
 "specodistricts"

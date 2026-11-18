@@ -59,7 +59,7 @@ A data frame with 24 rows and 46 variables:
 To be described
 }
 \usage{
-data(nestwatch)
+nestwatch
 }
 \description{
 A small excerpt from the NestWatch database (BSC)

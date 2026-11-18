@@ -28,7 +28,7 @@ and the number of eggs and young seen. `nestwatch` is a small excerpt from the
 Project NestWatch database:
 
 ```{r}
-data(nestwatch)
+nestwatch <- rNest::nestwatch
 nestwatch[1:5, c("nest_id", "species_code", "date", "eggs", "young")]
 ```
 
@@ -37,7 +37,7 @@ length of laying, incubation and rearing, etc. `nestingparameters` holds them
 for the species in `nestwatch`:
 
 ```{r}
-data(nestingparameters)
+nestingparameters <- rNest::nestingparameters
 nestingparameters[, c("species_code", "clutch", "laying", "incub", "rearing")]
 ```
 
