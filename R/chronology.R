@@ -493,7 +493,6 @@ chronology <- function(
         if (!any(dat$stage_code == "incubation")) {
           incmin <- 0
         } else {
-          #incmin<-abs(as.numeric(difftime(upperbound+lay,max(dat$date[dat$stage_code=="incubation"]))))+1
           incmin <- span(incobs$period)
         }
         rearmin <- abs(as.numeric(difftime(

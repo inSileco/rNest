@@ -1,8 +1,8 @@
 # Results recorded with the sp implementation (rNest 1.0.0), before the move
 # to sf, with the ecodistricts layer built by the app.
 ref_layer <- readRDS(test_path("fixtures", "layer_regions_sp.rds"))
-eco <- rNest::ecodistrictscsv
-eco <- build_ecodistricts(eco)
+eco <- rNest::ecodistrictscsv  |>
+build_ecodistricts()
 
 run_layer <- function(layer, ...) {
   tryCatch(
