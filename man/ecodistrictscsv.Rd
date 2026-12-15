@@ -3,35 +3,74 @@
 \docType{data}
 \name{ecodistrictscsv}
 \alias{ecodistrictscsv}
-\title{Ecodistrict database}
+\title{Boundaries of the ecodistricts of Canada}
 \format{
-A data frame with 928874 rows and 7 variables:
+A data frame with 928,874 rows (one per vertex) and 7 variables:
 \describe{
-\item{long}{a numeric vector}
-\item{lat}{a numeric vector}
-\item{order}{a numeric vector}
-\item{hole}{a logical vector}
-\item{piece}{a numeric vector}
-\item{group}{a character vector}
-\item{id}{a character vector}
+\item{long}{longitude, in decimal degrees.}
+\item{lat}{latitude, in decimal degrees.}
+\item{order}{rank of the vertex, in drawing order.}
+\item{hole}{is the ring a hole in a polygon?}
+\item{piece}{number of the ring within its feature (\code{id}).}
+\item{group}{identifier of the ring: \code{id} and \code{piece}, separated by a
+dot.}
+\item{id}{identifier of the feature, see Details.}
 }
 }
 \source{
-...
+National Ecological Framework for Canada (Marshall et al. 1999), with
+the nesting zones of Rousseu and Drolet (2017).
 }
 \usage{
 ecodistrictscsv
 }
 \description{
-Ecodistricts database
+Vertices of the polygons of the 1,021 ecodistricts of the National
+Ecological Framework for Canada, as a table. The interface (\code{\link[=rNest]{rNest()}})
+builds its map of ecodistricts from it.
 }
 \details{
-...
+Each row is a vertex. The vertices of a ring share the same \code{group}, and the
+rings of a feature share the same \code{id}. The columns are those returned by
+\code{ggplot2::fortify()} for a spatial layer. Coordinates are longitudes and
+latitudes in NAD83 (EPSG:4269).
+
+\code{id} holds six fields separated by \verb{_}, for example
+\code{"ALBERTA_1000_A4_A4_Alberta_Alberta"}:
+\enumerate{
+\item province or territory, in French and in capitals;
+\item ecodistrict number, as in the other datasets;
+\item nesting zone before the final grouping, \code{NODATA} when there was none;
+\item final nesting zone (see Rousseu and Drolet 2017, Chapter 4);
+\item province or territory, in English;
+\item province or territory, in French.
+}
+
+An ecodistrict that spans several provinces or nesting zones has several
+\code{id}, so there are 1,239 \code{id} for 1,021 ecodistricts. Some accented letters
+of the French names are corrupted (e.g. in field 6 for Quebec): use the
+English names to select a province.
 }
 \examples{
 head(rNest::ecodistrictscsv)
+
+# outline of ecodistrict 1000
+eco <- rNest::ecodistrictscsv
+eco <- eco[grepl("_1000_", eco$id, fixed = TRUE), ]
+plot(eco$long, eco$lat, type = "n", asp = 1.6)
+for (ring in split(eco, eco$group)) polygon(ring$long, ring$lat)
 }
 \references{
-...
+Marshall, I.B., P.H. Schut and M. Ballard. 1999. A National
+Ecological Framework for Canada: Attribute Data. Agriculture and Agri-Food
+Canada, Research Branch, Centre for Land and Biological Resources Research,
+and Environment Canada, State of the Environment Directorate, Ecozone
+Analysis Branch, Ottawa/Hull.
+
+Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
+Canadian Wildlife Service, Technical Report Series No. 533.
+}
+\seealso{
+\link{specodistricts}, \link{predictions}, \link{rnest_results}
 }
 \keyword{datasets}

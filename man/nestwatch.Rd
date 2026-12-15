@@ -3,73 +3,114 @@
 \docType{data}
 \name{nestwatch}
 \alias{nestwatch}
-\title{Bird observation data}
+\title{Nest visits from Project NestWatch}
 \format{
-A data frame with 24 rows and 46 variables:
+A data frame with 24 rows (one per visit) and 46 variables:
 \describe{
-\item{nest_id}{a numeric vector}
-\item{status_code}{a character vector}
-\item{visit_id}{a numeric vector}
-\item{month}{a numeric vector}
-\item{day}{a numeric vector}
-\item{time}{a numeric vector}
-\item{eggs}{a numeric vector}
-\item{young}{a numeric vector}
-\item{deadyg}{a numeric vector}
-\item{bhco_eggs}{a numeric vector}
-\item{bhco_young}{a numeric vector}
-\item{bhco_deadyg}{a numeric vector}
-\item{nest_no}{a numeric vector}
-\item{user_id}{a numeric vector}
-\item{year}{a numeric vector}
-\item{species_code}{a character vector}
-\item{species_code2}{a character vector}
-\item{statprov_code}{a character vector}
-\item{county_code}{a character vector}
-\item{post_code}{a character vector}
-\item{square_id}{a character vector}
-\item{loc_label}{a character vector}
-\item{loc_type}{a character vector}
-\item{name}{a character vector}
-\item{description}{a character vector}
-\item{coordinates_source}{a character vector}
-\item{coordinates_type}{a character vector}
-\item{lat}{a numeric vector}
-\item{lon}{a numeric vector}
-\item{utm_zone}{a numeric vector}
-\item{utm_easting}{a numeric vector}
-\item{utm_northing}{a numeric vector}
-\item{altitude}{a character vector}
-\item{data_source}{a character vector}
-\item{date}{a character vector}
-\item{type_nw_code}{a character vector}
-\item{stage_code}{a character vector}
-\item{outcome}{a character vector}
-\item{nbvisit}{a numeric vector}
-\item{sp}{a character vector}
-\item{region}{a logical vector}
-\item{initiation}{a character vector}
-\item{fledging}{a character vector}
-\item{warning}{a character vector}
-\item{len_active}{a numeric vector}
-\item{span_error}{a numeric vector}
+\item{nest_id}{identifier of the nest.}
+\item{status_code}{Project NestWatch code describing the nest, the adults
+or the young at the visit; \code{NA} if none was given. The codes that
+indicate a nesting stage are listed in Table 1.1 of Rousseu and Drolet
+(2017); see also the argument \code{lsc} of \code{\link[=chronology]{chronology()}}.}
+\item{visit_id}{number of the visit to the nest.}
+\item{month}{month of the visit.}
+\item{day}{day of the month of the visit.}
+\item{time}{time of the visit, in decimal hours (14.5 is 14:30). Many
+values are 0, probably when the time was not recorded.}
+\item{eggs}{number of eggs, -1 if unknown.}
+\item{young}{number of young, -1 if unknown.}
+\item{deadyg}{number of dead young.}
+\item{bhco_eggs}{number of eggs of Brown-headed Cowbird, a brood
+parasite.}
+\item{bhco_young}{number of young of Brown-headed Cowbird.}
+\item{bhco_deadyg}{number of dead young of Brown-headed Cowbird.}
+\item{nest_no}{number of the nest record in its original collection.}
+\item{user_id}{identifier of the observer.}
+\item{year}{year of the visit.}
+\item{species_code}{4-letter AOU species code.}
+\item{species_code2}{second species code, empty here.}
+\item{statprov_code}{2-letter code of the province.}
+\item{county_code}{code of the county, empty if unknown.}
+\item{post_code}{postal code, empty if unknown.}
+\item{square_id}{identifier of the survey square, empty here.}
+\item{loc_label}{label of the location, often built from the original
+collection and \code{nest_no}.}
+\item{loc_type}{type of location, always \code{"NEST_REC"} (nest record).}
+\item{name}{name of the location.}
+\item{description}{free description of the location or of the nest.}
+\item{coordinates_source}{how the coordinates were obtained (e.g.
+\code{"MAP"}), mostly empty.}
+\item{coordinates_type}{datum of the coordinates (\code{"NAD83"}).}
+\item{lat}{latitude, in decimal degrees.}
+\item{lon}{longitude, in decimal degrees.}
+\item{utm_zone}{UTM zone, \code{NA} here.}
+\item{utm_easting}{UTM easting, \code{NA} here.}
+\item{utm_northing}{UTM northing, \code{NA} here.}
+\item{altitude}{altitude, as text and without unit; empty if unknown.}
+\item{data_source}{collection the record comes from: historical nest
+records of Ontario (\code{"NRHISTONT"}), Quebec (\code{"NRHISTQUE"}) or the
+Maritimes (\code{"NRHISTMAR"}), \code{"BIRDSOFBC"} (British Columbia), \code{"WEBFORM"}
+(online form) or \code{"FAN"} (not documented).}
+\item{date}{date of the visit, as text (\code{"YYYY-MM-DD"}).}
+\item{type_nw_code}{what \code{status_code} refers to: \code{"adult"}, \code{"young"} or
+\code{"success"}. Not used by rNest.}
+\item{stage_code}{nesting stage derived from \code{status_code}. It is computed
+again by \code{\link[=chronology]{chronology()}} and \code{\link[=active.nest]{active.nest()}}.}
+\item{outcome}{outcome of the nest according to \code{status_code}:
+\code{"success"} or \code{"unknown"}. Not used by rNest.}
+\item{nbvisit}{number of visits to the nest.}
+\item{sp}{4-letter AOU species code, same as \code{species_code}.}
+\item{region}{region of the nest, \code{NA} here. \code{\link[=active.nest]{active.nest()}} fills it when
+a layer is given.}
+\item{initiation}{estimated date of the first egg, as text.}
+\item{fledging}{estimated date at which the young left the nest, as text.}
+\item{warning}{reason why the chronology could not be estimated, \code{NA}
+otherwise.}
+\item{len_active}{theoretical number of days during which the nest is
+active, from the \link{nestingparameters} of the species (laying, incubation
+and rearing).}
+\item{span_error}{uncertainty of the estimated dates: number of days over
+which the chronology can be shifted and still agree with the visits. 1
+means that only one chronology is possible.}
 }
 }
 \source{
-To be described
+Project NestWatch, Bird Studies Canada (now Birds Canada).
 }
 \usage{
 nestwatch
 }
 \description{
-A small excerpt from the NestWatch database (BSC)
+A small excerpt from the Project NestWatch database (Bird Studies Canada, now
+Birds Canada): 24 visits to 10 nests of 7 species, between 1959 and 2002. It
+shows the format expected by \code{\link[=active.nest]{active.nest()}} and \code{\link[=chronology]{chronology()}}.
 }
 \details{
 The database presented here has been filtered and modified to be usable by
-rNest.
+rNest. Each row is a visit. \code{\link[=chronology]{chronology()}} needs \code{nest_id}, \code{visit_id},
+\code{species_code}, \code{date}, \code{eggs} and \code{young}, and uses \code{status_code} if there
+is one.
+
+In \code{eggs} and \code{young}, -1 means that there were eggs or young but that their
+number is unknown.
+
+The columns \code{initiation} to \code{span_error} hold chronologies estimated
+beforehand with rNest. They describe the nest, so they are repeated for all
+its visits. \code{active.nest(useprecalc = TRUE)} reads them instead of estimating
+them again.
+}
+\examples{
+nests <- rNest::nestwatch
+nests[1:5, c("nest_id", "species_code", "date", "eggs", "young")]
 }
 \references{
 BSC. 2011. Project NestWatch. Bird Studies Canada / Études
 d'oiseaux Canada, URL: http://www.bsc-eoc.org
+
+Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
+Canadian Wildlife Service, Technical Report Series No. 533.
+}
+\seealso{
+\code{\link[=active.nest]{active.nest()}}, \code{\link[=chronology]{chronology()}}, \link{nestingparameters}
 }
 \keyword{datasets}

@@ -3,74 +3,131 @@
 \docType{data}
 \name{birdgroupings}
 \alias{birdgroupings}
-\title{Bird Characteristics}
+\title{Characteristics and groups of the birds breeding in Canada}
 \format{
-A data frame with 436 rows and 49 variables:
+A data frame with 436 rows (one per species, in taxonomic order) and
+49 variables:
 \describe{
-\item{Species_ID}{a character vector}
-\item{oldSpecies_ID}{a character vector}
-\item{English_Name}{a character vector}
-\item{French_Name}{a character vector}
-\item{Scientific_Name}{a character vector}
-\item{MBCA_2011_Final}{a character vector}
-\item{mclutch}{a numeric vector}
-\item{cavity}{a numeric vector}
-\item{Species_gr1}{a character vector}
-\item{Species_gr2}{a character vector}
-\item{miggroup}{a character vector}
-\item{Habitat1}{a character vector}
-\item{Habitat2}{a character vector}
-\item{Habitat3}{a character vector}
-\item{Habitat4}{a logical vector}
-\item{Nest_Type1}{a character vector}
-\item{Nest_Type2}{a character vector}
-\item{Nest_Type3}{a character vector}
-\item{Mig_W}{a character vector}
-\item{Mig_C}{a character vector}
-\item{Mig_E}{a character vector}
-\item{size}{a character vector}
-\item{CAV}{a numeric vector}
-\item{COL}{a numeric vector}
-\item{Nest_Reused}{a logical vector}
-\item{BCR03}{a logical vector}
-\item{BCR04}{a logical vector}
-\item{BCR05}{a logical vector}
-\item{BCR06}{a logical vector}
-\item{BCR07}{a logical vector}
-\item{BCR08}{a logical vector}
-\item{BCR09}{a logical vector}
-\item{BCR10}{a logical vector}
-\item{BCR11}{a logical vector}
-\item{BCR12}{a logical vector}
-\item{BCR14}{a logical vector}
-\item{TF}{a numeric vector}
-\item{TO}{a numeric vector}
-\item{WE}{a numeric vector}
-\item{SS}{a numeric vector}
-\item{WAT}{a numeric vector}
-\item{GRO}{a numeric vector}
-\item{BOT}{a numeric vector}
-\item{CLI}{a numeric vector}
-\item{MAN}{a numeric vector}
-\item{Family_Sci}{a character vector}
-\item{Family_CmName_EN}{a character vector}
-\item{AOU_Sort_Order}{a numeric vector}
-\item{model}{a numeric vector}
+\item{Species_ID}{4-letter species code of the American Ornithologists'
+Union (AOU). It is the \code{species_code} of the other datasets.}
+\item{oldSpecies_ID}{former 4-letter code, for the 7 species whose code
+changed (e.g. \code{CANG} for \code{CAGO}); empty otherwise.}
+\item{English_Name}{English name.}
+\item{French_Name}{French name.}
+\item{Scientific_Name}{scientific name. The taxonomy is that of the
+original package and some names have changed since.}
+\item{MBCA_2011_Final}{is the species protected under the Migratory Birds
+Convention Act? \code{"Yes"} (federal responsibility, 363 species) or \code{"No"}
+(73 species).}
+\item{mclutch}{1 if the species can lay several clutches in a season (37
+species), 0 otherwise.}
+\item{cavity}{1 for cavity nesters (65 species), 0 otherwise. More
+restrictive than \code{CAV}.}
+\item{Species_gr1}{type of bird: \code{"Landbirds"}, \code{"Shorebirds"},
+\code{"Waterbirds"} or \code{"Waterfowl"}.}
+\item{Species_gr2}{finer group of related species, 47 in all (e.g.
+\code{"Geese"}, \code{"Owls and allies"}, \code{"Wood-Warblers"}).}
+\item{miggroup}{broad taxonomic group: \code{"npasserines"} (landbirds other
+than passerines), \code{"passerines"}, \code{"sparrows"}, \code{"shorebirds"},
+\code{"waterbirds"} or \code{"waterfowl"}. Despite its name, it does not describe
+migration.}
+\item{Habitat1}{main nesting habitat: \code{"tf"} (forest), \code{"to"} (open) or
+\code{"we"} (wetland).}
+\item{Habitat2}{second nesting habitat, same codes; empty if none.}
+\item{Habitat3}{third nesting habitat, same codes; empty if none.}
+\item{Habitat4}{always \code{NA}.}
+\item{Nest_Type1}{main nest type or location: \code{"gro"} (ground), \code{"wat"}
+(water), \code{"bot"} (vegetation), \code{"cav"} (cavity), \code{"man"} (man-made
+structure), \code{"cli"} (cliff), \code{"col"} (colony) or \code{"par"} (brood
+parasite).}
+\item{Nest_Type2}{second nest type, same codes; empty if none.}
+\item{Nest_Type3}{third nest type, same codes; empty if none.}
+\item{Mig_W}{migratory strategy in western Canada: \code{"res"} (resident),
+\code{"sd"}, \code{"md"} or \code{"ld"} (short-, mid- or long-distance migrant).
+\code{"na"} is a character string, presumably for species that do not breed
+in the region.}
+\item{Mig_C}{migratory strategy in central Canada, same codes.}
+\item{Mig_E}{migratory strategy in eastern Canada, same codes.}
+\item{size}{group of species of similar size and habits, 14 in all:
+\code{"alcid"}, \code{"corvid"}, \code{"cuckoo"}, \code{"game"}, \code{"gull"}, \code{"heron"},
+\code{"medium"}, \code{"owl"}, \code{"pelagic"}, \code{"raptor"}, \code{"shorebird"},
+\code{"small"}, \code{"songbird"} or \code{"waterfowl"}.}
+\item{CAV}{flag: nests in cavities.}
+\item{COL}{flag: nests in colonies.}
+\item{Nest_Reused}{always \code{NA}.}
+\item{BCR03}{always \code{NA}. The \code{BCR} columns are named after the Bird
+Conservation Regions of Canada.}
+\item{BCR04}{always \code{NA}.}
+\item{BCR05}{always \code{NA}.}
+\item{BCR06}{always \code{NA}.}
+\item{BCR07}{always \code{NA}.}
+\item{BCR08}{always \code{NA}.}
+\item{BCR09}{always \code{NA}.}
+\item{BCR10}{always \code{NA}.}
+\item{BCR11}{always \code{NA}.}
+\item{BCR12}{always \code{NA}.}
+\item{BCR14}{always \code{NA}.}
+\item{TF}{flag: nests in forest.}
+\item{TO}{flag: the main habitat (\code{Habitat1}) is open. Species for which
+open habitat is only the second or third one are not flagged.}
+\item{WE}{flag: nests in wetlands.}
+\item{SS}{flag whose meaning is not documented. It is set for 37 species,
+mostly seabirds, gulls, terns and coastal shorebirds.}
+\item{WAT}{flag: nests on water.}
+\item{GRO}{flag: nests on the ground.}
+\item{BOT}{flag: nests in vegetation.}
+\item{CLI}{flag: nests on cliffs.}
+\item{MAN}{flag: nests on man-made structures.}
+\item{Family_Sci}{scientific name of the family.}
+\item{Family_CmName_EN}{English name of the family.}
+\item{AOU_Sort_Order}{rank of the species in the AOU taxonomic order.}
+\item{model}{was the phenology model of the species accepted (1, 241
+species) or rejected (0, 195 species)? See Details.}
 }
 }
 \source{
-To be described
+Compiled by Francois Rousseu and Bruno Drolet for the original
+version of rNest.
 }
 \usage{
 birdgroupings
 }
 \description{
-Displays several characteristics of birds breeding in Canada.
+Taxonomy, legal status, habitat, nest type and migration of 436 bird species
+breeding in Canada. The interface (\code{\link[=rNest]{rNest()}}) uses them to build groups of
+species.
 }
 \details{
-Used to build bird groups
+The groups offered in the interface are read from \code{MBCA_2011_Final},
+\code{Species_gr1}, \code{Species_gr2}, \code{Habitat1} to \code{Habitat3}, \code{Nest_Type1} to
+\code{Nest_Type3} and \code{model}, as set in \code{inst/extdata/species_groups.yml}.
+
+The columns in capitals (\code{CAV}, \code{COL}, \code{TF}, ...) are flags: 1 when the
+species belongs to the category and \code{NA} otherwise (never 0). They repeat
+the information of the habitat and nest type columns, with a few
+differences.
+
+\code{Habitat4}, \code{Nest_Reused} and the \code{BCR} columns are empty.
+
+\code{model} does not match the final selection of models in Rousseu and Drolet
+(2017): 72 species with \code{model = 0} have published dates in
+\link{rnest_results}, and 2 species with \code{model = 1} (\code{SUSC} and \code{HASP}) have
+none.
+}
+\examples{
+# federally protected species nesting in cavities
+birds <- rNest::birdgroupings
+birds |>
+  subset(MBCA_2011_Final == "Yes" & CAV == 1, c(Species_ID, English_Name)) |>
+  head()
 }
 \references{
-To be described
+Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds
+in Canada. Canadian Wildlife Service, Technical Report Series No. 533,
+Environment and Climate Change Canada, Québec Region, Québec, Canada,
+xxii + 314 p. \url{https://publications.gc.ca/site/eng/9.843360/publication.html}
+}
+\seealso{
+\link{predictions}, \link{rnest_results}, \link{specodistricts}
 }
 \keyword{datasets}

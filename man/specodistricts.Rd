@@ -3,402 +3,429 @@
 \docType{data}
 \name{specodistricts}
 \alias{specodistricts}
-\title{Species ranges}
+\title{Breeding range of the species, by ecodistrict}
 \format{
-A data frame with 1021 rows and 374 variables:
+A data frame with 1,021 rows (one per ecodistrict) and 374 variables:
+the ecodistrict number, then one logical variable per species, named after
+its 4-letter AOU code (\code{Species_ID} in \link{birdgroupings}). It is \code{TRUE} when
+the ecodistrict is in the breeding range of the species.
 \describe{
-\item{ecodis}{a numeric vector}
-\item{GWFG}{a logical vector}
-\item{SNGO}{a logical vector}
-\item{ROGO}{a logical vector}
-\item{BRAN}{a logical vector}
-\item{CAGO}{a logical vector}
-\item{MUSW}{a logical vector}
-\item{TRUS}{a logical vector}
-\item{TUSW}{a logical vector}
-\item{WODU}{a logical vector}
-\item{GADW}{a logical vector}
-\item{AMWI}{a logical vector}
-\item{ABDU}{a logical vector}
-\item{MALL}{a logical vector}
-\item{BWTE}{a logical vector}
-\item{CITE}{a logical vector}
-\item{NSHO}{a logical vector}
-\item{NOPI}{a logical vector}
-\item{GWTE}{a logical vector}
-\item{CANV}{a logical vector}
-\item{REDH}{a logical vector}
-\item{RNDU}{a logical vector}
-\item{GRSC}{a logical vector}
-\item{LESC}{a logical vector}
-\item{KIEI}{a logical vector}
-\item{COEI}{a logical vector}
-\item{SUSC}{a logical vector}
-\item{WWSC}{a logical vector}
-\item{BLSC}{a logical vector}
-\item{LTDU}{a logical vector}
-\item{BUFF}{a logical vector}
-\item{COGO}{a logical vector}
-\item{BAGO}{a logical vector}
-\item{HOME}{a logical vector}
-\item{COME}{a logical vector}
-\item{RBME}{a logical vector}
-\item{RUDU}{a logical vector}
-\item{CAQU}{a logical vector}
-\item{NOBO}{a logical vector}
-\item{RUGR}{a logical vector}
-\item{GRSG}{a logical vector}
-\item{SPGR}{a logical vector}
-\item{WIPT}{a logical vector}
-\item{ROPT}{a logical vector}
-\item{WTPT}{a logical vector}
-\item{DUGR}{a logical vector}
-\item{STGR}{a logical vector}
-\item{WITU}{a logical vector}
-\item{RTLO}{a logical vector}
-\item{PALO}{a logical vector}
-\item{COLO}{a logical vector}
-\item{PBGR}{a logical vector}
-\item{HOGR}{a logical vector}
-\item{RNGR}{a logical vector}
-\item{EAGR}{a logical vector}
-\item{WEGR}{a logical vector}
-\item{DCCO}{a logical vector}
-\item{AWPE}{a logical vector}
-\item{AMBI}{a logical vector}
-\item{LEBI}{a logical vector}
-\item{GBHE}{a logical vector}
-\item{GREG}{a logical vector}
-\item{CAEG}{a logical vector}
-\item{GRHE}{a logical vector}
-\item{BCNH}{a logical vector}
-\item{TUVU}{a logical vector}
-\item{OSPR}{a logical vector}
-\item{BAEA}{a logical vector}
-\item{NOHA}{a logical vector}
-\item{SSHA}{a logical vector}
-\item{COHA}{a logical vector}
-\item{NOGO}{a logical vector}
-\item{RSHA}{a logical vector}
-\item{BWHA}{a logical vector}
-\item{SWHA}{a logical vector}
-\item{RTHA}{a logical vector}
-\item{FEHA}{a logical vector}
-\item{RLHA}{a logical vector}
-\item{GOEA}{a logical vector}
-\item{AMKE}{a logical vector}
-\item{MERL}{a logical vector}
-\item{GYRF}{a logical vector}
-\item{PEFA}{a logical vector}
-\item{PRFA}{a logical vector}
-\item{YERA}{a logical vector}
-\item{KIRA}{a logical vector}
-\item{VIRA}{a logical vector}
-\item{SORA}{a logical vector}
-\item{COMO}{a logical vector}
-\item{AMCO}{a logical vector}
-\item{SACR}{a logical vector}
-\item{BBPL}{a logical vector}
-\item{AMGP}{a logical vector}
-\item{SEPL}{a logical vector}
-\item{PIPL}{a logical vector}
-\item{KILL}{a logical vector}
-\item{BNST}{a logical vector}
-\item{AMAV}{a logical vector}
-\item{SPSA}{a logical vector}
-\item{SOSA}{a logical vector}
-\item{WATA}{a logical vector}
-\item{GRYE}{a logical vector}
-\item{WILL}{a logical vector}
-\item{LEYE}{a logical vector}
-\item{UPSA}{a logical vector}
-\item{WHIM}{a logical vector}
-\item{LBCU}{a logical vector}
-\item{HUGO}{a logical vector}
-\item{MAGO}{a logical vector}
-\item{RUTU}{a logical vector}
-\item{SURF}{a logical vector}
-\item{REKN}{a logical vector}
-\item{SAND}{a logical vector}
-\item{SESA}{a logical vector}
-\item{LESA}{a logical vector}
-\item{WRSA}{a logical vector}
-\item{BASA}{a logical vector}
-\item{PESA}{a logical vector}
-\item{PUSA}{a logical vector}
-\item{DUNL}{a logical vector}
-\item{STSA}{a logical vector}
-\item{BBSA}{a logical vector}
-\item{SBDO}{a logical vector}
-\item{LBDO}{a logical vector}
-\item{COSN}{a logical vector}
-\item{AMWO}{a logical vector}
-\item{WIPH}{a logical vector}
-\item{RNPH}{a logical vector}
-\item{REPH}{a logical vector}
-\item{SAGU}{a logical vector}
-\item{BOGU}{a logical vector}
-\item{BHGU}{a logical vector}
-\item{LIGU}{a logical vector}
-\item{FRGU}{a logical vector}
-\item{MEGU}{a logical vector}
-\item{RBGU}{a logical vector}
-\item{CAGU}{a logical vector}
-\item{HERG}{a logical vector}
-\item{GLGU}{a logical vector}
-\item{GBBG}{a logical vector}
-\item{CATE}{a logical vector}
-\item{BLTE}{a logical vector}
-\item{COTE}{a logical vector}
-\item{ARTE}{a logical vector}
-\item{FOTE}{a logical vector}
-\item{PAJA}{a logical vector}
-\item{LTJA}{a logical vector}
-\item{BLGU}{a logical vector}
-\item{RODO}{a logical vector}
-\item{MODO}{a logical vector}
-\item{YBCU}{a logical vector}
-\item{BBCU}{a logical vector}
-\item{FLOW}{a logical vector}
-\item{EASO}{a logical vector}
-\item{GHOW}{a logical vector}
-\item{SNOW}{a logical vector}
-\item{NHOW}{a logical vector}
-\item{BUOW}{a logical vector}
-\item{BDOW}{a logical vector}
-\item{GGOW}{a logical vector}
-\item{LEOW}{a logical vector}
-\item{SEOW}{a logical vector}
-\item{BOOW}{a logical vector}
-\item{NSWO}{a logical vector}
-\item{CONI}{a logical vector}
-\item{CWWI}{a logical vector}
-\item{WPWI}{a logical vector}
-\item{CHSW}{a logical vector}
-\item{RTHU}{a logical vector}
-\item{CAHU}{a logical vector}
-\item{RUHU}{a logical vector}
-\item{BEKI}{a logical vector}
-\item{RHWO}{a logical vector}
-\item{RBWO}{a logical vector}
-\item{YBSA}{a logical vector}
-\item{RNSA}{a logical vector}
-\item{RBSA}{a logical vector}
-\item{DOWO}{a logical vector}
-\item{HAWO}{a logical vector}
-\item{ATTW}{a logical vector}
-\item{BBWO}{a logical vector}
-\item{NOFL}{a logical vector}
-\item{PIWO}{a logical vector}
-\item{OSFL}{a logical vector}
-\item{WEWP}{a logical vector}
-\item{EAWP}{a logical vector}
-\item{YBFL}{a logical vector}
-\item{ACFL}{a logical vector}
-\item{ALFL}{a logical vector}
-\item{WIFL}{a logical vector}
-\item{LEFL}{a logical vector}
-\item{HAFL}{a logical vector}
-\item{DUFL}{a logical vector}
-\item{COFL}{a logical vector}
-\item{EAPH}{a logical vector}
-\item{SAPH}{a logical vector}
-\item{GCFL}{a logical vector}
-\item{WEKI}{a logical vector}
-\item{EAKI}{a logical vector}
-\item{LOSH}{a logical vector}
-\item{NSHR}{a logical vector}
-\item{WEVI}{a logical vector}
-\item{YTVI}{a logical vector}
-\item{BHVI}{a logical vector}
-\item{HUVI}{a logical vector}
-\item{WAVI}{a logical vector}
-\item{PHVI}{a logical vector}
-\item{REVI}{a logical vector}
-\item{GRAJ}{a logical vector}
-\item{STJA}{a logical vector}
-\item{BLJA}{a logical vector}
-\item{CLNU}{a logical vector}
-\item{BBMA}{a logical vector}
-\item{AMCR}{a logical vector}
-\item{NOCR}{a logical vector}
-\item{CORA}{a logical vector}
-\item{SKLA}{a logical vector}
-\item{HOLA}{a logical vector}
-\item{PUMA}{a logical vector}
-\item{TRES}{a logical vector}
-\item{VGSW}{a logical vector}
-\item{NRWS}{a logical vector}
-\item{BANS}{a logical vector}
-\item{CLSW}{a logical vector}
-\item{BARS}{a logical vector}
-\item{BCCH}{a logical vector}
-\item{MOCH}{a logical vector}
-\item{CBCH}{a logical vector}
-\item{BOCH}{a logical vector}
-\item{TUTI}{a logical vector}
-\item{BUSH}{a logical vector}
-\item{RBNU}{a logical vector}
-\item{WBNU}{a logical vector}
-\item{PYNU}{a logical vector}
-\item{BRCR}{a logical vector}
-\item{ROWR}{a logical vector}
-\item{CANW}{a logical vector}
-\item{CARW}{a logical vector}
-\item{BEWR}{a logical vector}
-\item{HOWR}{a logical vector}
-\item{WIWR}{a logical vector}
-\item{SEWR}{a logical vector}
-\item{MAWR}{a logical vector}
-\item{BGGN}{a logical vector}
-\item{AMDI}{a logical vector}
-\item{GCKI}{a logical vector}
-\item{RCKI}{a logical vector}
-\item{NOWH}{a logical vector}
-\item{EABL}{a logical vector}
-\item{WEBL}{a logical vector}
-\item{MOBL}{a logical vector}
-\item{TOSO}{a logical vector}
-\item{VEER}{a logical vector}
-\item{GCTH}{a logical vector}
-\item{BITH}{a logical vector}
-\item{SWTH}{a logical vector}
-\item{HETH}{a logical vector}
-\item{WOTH}{a logical vector}
-\item{AMRO}{a logical vector}
-\item{VATH}{a logical vector}
-\item{GRCA}{a logical vector}
-\item{NOMO}{a logical vector}
-\item{BRTH}{a logical vector}
-\item{EUST}{a logical vector}
-\item{AMPI}{a logical vector}
-\item{SPPI}{a logical vector}
-\item{BOWA}{a logical vector}
-\item{CEDW}{a logical vector}
-\item{LALO}{a logical vector}
-\item{CCLO}{a logical vector}
-\item{SMLO}{a logical vector}
-\item{MCLO}{a logical vector}
-\item{SNBU}{a logical vector}
-\item{OVEN}{a logical vector}
-\item{LOWA}{a logical vector}
-\item{NOWA}{a logical vector}
-\item{GWWA}{a logical vector}
-\item{BWWA}{a logical vector}
-\item{BAWW}{a logical vector}
-\item{PROW}{a logical vector}
-\item{TEWA}{a logical vector}
-\item{OCWA}{a logical vector}
-\item{NAWA}{a logical vector}
-\item{CONW}{a logical vector}
-\item{MGWA}{a logical vector}
-\item{MOWA}{a logical vector}
-\item{COYE}{a logical vector}
-\item{HOWA}{a logical vector}
-\item{AMRE}{a logical vector}
-\item{CMWA}{a logical vector}
-\item{CERW}{a logical vector}
-\item{NOPA}{a logical vector}
-\item{MAWA}{a logical vector}
-\item{BBWA}{a logical vector}
-\item{BLBW}{a logical vector}
-\item{YWAR}{a logical vector}
-\item{CSWA}{a logical vector}
-\item{BLPW}{a logical vector}
-\item{BTBW}{a logical vector}
-\item{PAWA}{a logical vector}
-\item{PIWA}{a logical vector}
-\item{YRWA}{a logical vector}
-\item{PRAW}{a logical vector}
-\item{BTYW}{a logical vector}
-\item{TOWA}{a logical vector}
-\item{BTNW}{a logical vector}
-\item{CAWA}{a logical vector}
-\item{WIWA}{a logical vector}
-\item{YBCH}{a logical vector}
-\item{SPTO}{a logical vector}
-\item{EATO}{a logical vector}
-\item{ATSP}{a logical vector}
-\item{CHSP}{a logical vector}
-\item{CCSP}{a logical vector}
-\item{BRSP}{a logical vector}
-\item{FISP}{a logical vector}
-\item{VESP}{a logical vector}
-\item{LASP}{a logical vector}
-\item{LARB}{a logical vector}
-\item{SAVS}{a logical vector}
-\item{GRSP}{a logical vector}
-\item{BAIS}{a logical vector}
-\item{HESP}{a logical vector}
-\item{LCSP}{a logical vector}
-\item{NSTS}{a logical vector}
-\item{FOSP}{a logical vector}
-\item{SOSP}{a logical vector}
-\item{LISP}{a logical vector}
-\item{SWSP}{a logical vector}
-\item{WTSP}{a logical vector}
-\item{HASP}{a logical vector}
-\item{WCSP}{a logical vector}
-\item{GCSP}{a logical vector}
-\item{DEJU}{a logical vector}
-\item{SCTA}{a logical vector}
-\item{WETA}{a logical vector}
-\item{NOCA}{a logical vector}
-\item{RBGR}{a logical vector}
-\item{BHGR}{a logical vector}
-\item{LAZB}{a logical vector}
-\item{INBU}{a logical vector}
-\item{DICK}{a logical vector}
-\item{BOBO}{a logical vector}
-\item{RWBL}{a logical vector}
-\item{EAME}{a logical vector}
-\item{WEME}{a logical vector}
-\item{YHBL}{a logical vector}
-\item{RUBL}{a logical vector}
-\item{BRBL}{a logical vector}
-\item{COGR}{a logical vector}
-\item{BHCO}{a logical vector}
-\item{OROR}{a logical vector}
-\item{BUOR}{a logical vector}
-\item{BAOR}{a logical vector}
-\item{GCRF}{a logical vector}
-\item{PIGR}{a logical vector}
-\item{PUFI}{a logical vector}
-\item{CAFI}{a logical vector}
-\item{HOFI}{a logical vector}
-\item{RECR}{a logical vector}
-\item{WWCR}{a logical vector}
-\item{CORE}{a logical vector}
-\item{HORE}{a logical vector}
-\item{PISI}{a logical vector}
-\item{AMGO}{a logical vector}
-\item{EVGR}{a logical vector}
-\item{HOSP}{a logical vector}
-\item{HADU}{a logical vector}
-\item{GRAP}{a logical vector}
-\item{RNEP}{a logical vector}
-\item{LESP}{a logical vector}
-\item{BANO}{a logical vector}
-\item{GFLY}{a logical vector}
-\item{EYWA}{a logical vector}
+\item{ecodis}{ecodistrict number (see \link{ecodistrictscsv}).}
+\item{GWFG}{Greater White-fronted Goose.}
+\item{SNGO}{Snow Goose.}
+\item{ROGO}{Ross's Goose.}
+\item{BRAN}{Brant.}
+\item{CAGO}{Canada Goose.}
+\item{MUSW}{Mute Swan.}
+\item{TRUS}{Trumpeter Swan.}
+\item{TUSW}{Tundra Swan.}
+\item{WODU}{Wood Duck.}
+\item{GADW}{Gadwall.}
+\item{AMWI}{American Wigeon.}
+\item{ABDU}{American Black Duck.}
+\item{MALL}{Mallard.}
+\item{BWTE}{Blue-winged Teal.}
+\item{CITE}{Cinnamon Teal.}
+\item{NSHO}{Northern Shoveler.}
+\item{NOPI}{Northern Pintail.}
+\item{GWTE}{Green-winged Teal.}
+\item{CANV}{Canvasback.}
+\item{REDH}{Redhead.}
+\item{RNDU}{Ring-necked Duck.}
+\item{GRSC}{Greater Scaup.}
+\item{LESC}{Lesser Scaup.}
+\item{KIEI}{King Eider.}
+\item{COEI}{Common Eider.}
+\item{SUSC}{Surf Scoter.}
+\item{WWSC}{White-winged Scoter.}
+\item{BLSC}{Black Scoter.}
+\item{LTDU}{Long-tailed Duck.}
+\item{BUFF}{Bufflehead.}
+\item{COGO}{Common Goldeneye.}
+\item{BAGO}{Barrow's Goldeneye.}
+\item{HOME}{Hooded Merganser.}
+\item{COME}{Common Merganser.}
+\item{RBME}{Red-breasted Merganser.}
+\item{RUDU}{Ruddy Duck.}
+\item{CAQU}{California Quail.}
+\item{NOBO}{Northern Bobwhite.}
+\item{RUGR}{Ruffed Grouse.}
+\item{GRSG}{Greater Sage-Grouse.}
+\item{SPGR}{Spruce Grouse.}
+\item{WIPT}{Willow Ptarmigan.}
+\item{ROPT}{Rock Ptarmigan.}
+\item{WTPT}{White-tailed Ptarmigan.}
+\item{DUGR}{Dusky Grouse.}
+\item{STGR}{Sharp-tailed Grouse.}
+\item{WITU}{Wild Turkey.}
+\item{RTLO}{Red-throated Loon.}
+\item{PALO}{Pacific Loon.}
+\item{COLO}{Common Loon.}
+\item{PBGR}{Pied-billed Grebe.}
+\item{HOGR}{Horned Grebe.}
+\item{RNGR}{Red-necked Grebe.}
+\item{EAGR}{Eared Grebe.}
+\item{WEGR}{Western Grebe.}
+\item{DCCO}{Double-crested Cormorant.}
+\item{AWPE}{American White Pelican.}
+\item{AMBI}{American Bittern.}
+\item{LEBI}{Least Bittern.}
+\item{GBHE}{Great Blue Heron.}
+\item{GREG}{Great Egret.}
+\item{CAEG}{Cattle Egret.}
+\item{GRHE}{Green Heron.}
+\item{BCNH}{Black-crowned Night-Heron.}
+\item{TUVU}{Turkey Vulture.}
+\item{OSPR}{Osprey.}
+\item{BAEA}{Bald Eagle.}
+\item{NOHA}{Northern Harrier.}
+\item{SSHA}{Sharp-shinned Hawk.}
+\item{COHA}{Cooper's Hawk.}
+\item{NOGO}{Northern Goshawk.}
+\item{RSHA}{Red-shouldered Hawk.}
+\item{BWHA}{Broad-winged Hawk.}
+\item{SWHA}{Swainson's Hawk.}
+\item{RTHA}{Red-tailed Hawk.}
+\item{FEHA}{Ferruginous Hawk.}
+\item{RLHA}{Rough-legged Hawk.}
+\item{GOEA}{Golden Eagle.}
+\item{AMKE}{American Kestrel.}
+\item{MERL}{Merlin.}
+\item{GYRF}{Gyrfalcon.}
+\item{PEFA}{Peregrine Falcon.}
+\item{PRFA}{Prairie Falcon.}
+\item{YERA}{Yellow Rail.}
+\item{KIRA}{King Rail.}
+\item{VIRA}{Virginia Rail.}
+\item{SORA}{Sora.}
+\item{COMO}{Common Gallinule.}
+\item{AMCO}{American Coot.}
+\item{SACR}{Sandhill Crane.}
+\item{BBPL}{Black-bellied Plover.}
+\item{AMGP}{American Golden-Plover.}
+\item{SEPL}{Semipalmated Plover.}
+\item{PIPL}{Piping Plover.}
+\item{KILL}{Killdeer.}
+\item{BNST}{Black-necked Stilt.}
+\item{AMAV}{American Avocet.}
+\item{SPSA}{Spotted Sandpiper.}
+\item{SOSA}{Solitary Sandpiper.}
+\item{WATA}{Wandering Tattler.}
+\item{GRYE}{Greater Yellowlegs.}
+\item{WILL}{Willet.}
+\item{LEYE}{Lesser Yellowlegs.}
+\item{UPSA}{Upland Sandpiper.}
+\item{WHIM}{Whimbrel.}
+\item{LBCU}{Long-billed Curlew.}
+\item{HUGO}{Hudsonian Godwit.}
+\item{MAGO}{Marbled Godwit.}
+\item{RUTU}{Ruddy Turnstone.}
+\item{SURF}{Surfbird.}
+\item{REKN}{Red Knot.}
+\item{SAND}{Sanderling.}
+\item{SESA}{Semipalmated Sandpiper.}
+\item{LESA}{Least Sandpiper.}
+\item{WRSA}{White-rumped Sandpiper.}
+\item{BASA}{Baird's Sandpiper.}
+\item{PESA}{Pectoral Sandpiper.}
+\item{PUSA}{Purple Sandpiper.}
+\item{DUNL}{Dunlin.}
+\item{STSA}{Stilt Sandpiper.}
+\item{BBSA}{Buff-breasted Sandpiper.}
+\item{SBDO}{Short-billed Dowitcher.}
+\item{LBDO}{Long-billed Dowitcher.}
+\item{COSN}{Wilson's Snipe.}
+\item{AMWO}{American Woodcock.}
+\item{WIPH}{Wilson's Phalarope.}
+\item{RNPH}{Red-necked Phalarope.}
+\item{REPH}{Red Phalarope.}
+\item{SAGU}{Sabine's Gull.}
+\item{BOGU}{Bonaparte's Gull.}
+\item{BHGU}{Black-headed Gull.}
+\item{LIGU}{Little Gull.}
+\item{FRGU}{Franklin's Gull.}
+\item{MEGU}{Mew Gull.}
+\item{RBGU}{Ring-billed Gull.}
+\item{CAGU}{California Gull.}
+\item{HERG}{Herring Gull.}
+\item{GLGU}{Glaucous Gull.}
+\item{GBBG}{Great Black-backed Gull.}
+\item{CATE}{Caspian Tern.}
+\item{BLTE}{Black Tern.}
+\item{COTE}{Common Tern.}
+\item{ARTE}{Arctic Tern.}
+\item{FOTE}{Forster's Tern.}
+\item{PAJA}{Parasitic Jaeger.}
+\item{LTJA}{Long-tailed Jaeger.}
+\item{BLGU}{Black Guillemot.}
+\item{RODO}{Rock Pigeon.}
+\item{MODO}{Mourning Dove.}
+\item{YBCU}{Yellow-billed Cuckoo.}
+\item{BBCU}{Black-billed Cuckoo.}
+\item{FLOW}{Flammulated Owl.}
+\item{EASO}{Eastern Screech-Owl.}
+\item{GHOW}{Great Horned Owl.}
+\item{SNOW}{Snowy Owl.}
+\item{NHOW}{Northern Hawk Owl.}
+\item{BUOW}{Burrowing Owl.}
+\item{BDOW}{Barred Owl.}
+\item{GGOW}{Great Gray Owl.}
+\item{LEOW}{Long-eared Owl.}
+\item{SEOW}{Short-eared Owl.}
+\item{BOOW}{Boreal Owl.}
+\item{NSWO}{Northern Saw-whet Owl.}
+\item{CONI}{Common Nighthawk.}
+\item{CWWI}{Chuck-will's-widow.}
+\item{WPWI}{Eastern Whip-poor-will.}
+\item{CHSW}{Chimney Swift.}
+\item{RTHU}{Ruby-throated Hummingbird.}
+\item{CAHU}{Calliope Hummingbird.}
+\item{RUHU}{Rufous Hummingbird.}
+\item{BEKI}{Belted Kingfisher.}
+\item{RHWO}{Red-headed Woodpecker.}
+\item{RBWO}{Red-bellied Woodpecker.}
+\item{YBSA}{Yellow-bellied Sapsucker.}
+\item{RNSA}{Red-naped Sapsucker.}
+\item{RBSA}{Red-breasted Sapsucker.}
+\item{DOWO}{Downy Woodpecker.}
+\item{HAWO}{Hairy Woodpecker.}
+\item{ATTW}{American Three-toed Woodpecker.}
+\item{BBWO}{Black-backed Woodpecker.}
+\item{NOFL}{Northern Flicker.}
+\item{PIWO}{Pileated Woodpecker.}
+\item{OSFL}{Olive-sided Flycatcher.}
+\item{WEWP}{Western Wood-Pewee.}
+\item{EAWP}{Eastern Wood-Pewee.}
+\item{YBFL}{Yellow-bellied Flycatcher.}
+\item{ACFL}{Acadian Flycatcher.}
+\item{ALFL}{Alder Flycatcher.}
+\item{WIFL}{Willow Flycatcher.}
+\item{LEFL}{Least Flycatcher.}
+\item{HAFL}{Hammond's Flycatcher.}
+\item{DUFL}{Dusky Flycatcher.}
+\item{COFL}{Cordilleran Flycatcher.}
+\item{EAPH}{Eastern Phoebe.}
+\item{SAPH}{Say's Phoebe.}
+\item{GCFL}{Great Crested Flycatcher.}
+\item{WEKI}{Western Kingbird.}
+\item{EAKI}{Eastern Kingbird.}
+\item{LOSH}{Loggerhead Shrike.}
+\item{NSHR}{Northern Shrike.}
+\item{WEVI}{White-eyed Vireo.}
+\item{YTVI}{Yellow-throated Vireo.}
+\item{BHVI}{Blue-headed Vireo.}
+\item{HUVI}{Hutton's Vireo.}
+\item{WAVI}{Warbling Vireo.}
+\item{PHVI}{Philadelphia Vireo.}
+\item{REVI}{Red-eyed Vireo.}
+\item{GRAJ}{Gray Jay.}
+\item{STJA}{Steller's Jay.}
+\item{BLJA}{Blue Jay.}
+\item{CLNU}{Clark's Nutcracker.}
+\item{BBMA}{Black-billed Magpie.}
+\item{AMCR}{American Crow.}
+\item{NOCR}{Northwestern Crow.}
+\item{CORA}{Common Raven.}
+\item{SKLA}{Sky Lark.}
+\item{HOLA}{Horned Lark.}
+\item{PUMA}{Purple Martin.}
+\item{TRES}{Tree Swallow.}
+\item{VGSW}{Violet-green Swallow.}
+\item{NRWS}{Northern Rough-winged Swallow.}
+\item{BANS}{Bank Swallow.}
+\item{CLSW}{Cliff Swallow.}
+\item{BARS}{Barn Swallow.}
+\item{BCCH}{Black-capped Chickadee.}
+\item{MOCH}{Mountain Chickadee.}
+\item{CBCH}{Chestnut-backed Chickadee.}
+\item{BOCH}{Boreal Chickadee.}
+\item{TUTI}{Tufted Titmouse.}
+\item{BUSH}{Bushtit.}
+\item{RBNU}{Red-breasted Nuthatch.}
+\item{WBNU}{White-breasted Nuthatch.}
+\item{PYNU}{Pygmy Nuthatch.}
+\item{BRCR}{Brown Creeper.}
+\item{ROWR}{Rock Wren.}
+\item{CANW}{Canyon Wren.}
+\item{CARW}{Carolina Wren.}
+\item{BEWR}{Bewick's Wren.}
+\item{HOWR}{House Wren.}
+\item{WIWR}{Winter Wren.}
+\item{SEWR}{Sedge Wren.}
+\item{MAWR}{Marsh Wren.}
+\item{BGGN}{Blue-gray Gnatcatcher.}
+\item{AMDI}{American Dipper.}
+\item{GCKI}{Golden-crowned Kinglet.}
+\item{RCKI}{Ruby-crowned Kinglet.}
+\item{NOWH}{Northern Wheatear.}
+\item{EABL}{Eastern Bluebird.}
+\item{WEBL}{Western Bluebird.}
+\item{MOBL}{Mountain Bluebird.}
+\item{TOSO}{Townsend's Solitaire.}
+\item{VEER}{Veery.}
+\item{GCTH}{Gray-cheeked Thrush.}
+\item{BITH}{Bicknell's Thrush.}
+\item{SWTH}{Swainson's Thrush.}
+\item{HETH}{Hermit Thrush.}
+\item{WOTH}{Wood Thrush.}
+\item{AMRO}{American Robin.}
+\item{VATH}{Varied Thrush.}
+\item{GRCA}{Gray Catbird.}
+\item{NOMO}{Northern Mockingbird.}
+\item{BRTH}{Brown Thrasher.}
+\item{EUST}{European Starling.}
+\item{AMPI}{American Pipit.}
+\item{SPPI}{Sprague's Pipit.}
+\item{BOWA}{Bohemian Waxwing.}
+\item{CEDW}{Cedar Waxwing.}
+\item{LALO}{Lapland Longspur.}
+\item{CCLO}{Chestnut-collared Longspur.}
+\item{SMLO}{Smith's Longspur.}
+\item{MCLO}{McCown's Longspur.}
+\item{SNBU}{Snow Bunting.}
+\item{OVEN}{Ovenbird.}
+\item{LOWA}{Louisiana Waterthrush.}
+\item{NOWA}{Northern Waterthrush.}
+\item{GWWA}{Golden-winged Warbler.}
+\item{BWWA}{Blue-winged Warbler.}
+\item{BAWW}{Black-and-white Warbler.}
+\item{PROW}{Prothonotary Warbler.}
+\item{TEWA}{Tennessee Warbler.}
+\item{OCWA}{Orange-crowned Warbler.}
+\item{NAWA}{Nashville Warbler.}
+\item{CONW}{Connecticut Warbler.}
+\item{MGWA}{MacGillivray's Warbler.}
+\item{MOWA}{Mourning Warbler.}
+\item{COYE}{Common Yellowthroat.}
+\item{HOWA}{Hooded Warbler.}
+\item{AMRE}{American Redstart.}
+\item{CMWA}{Cape May Warbler.}
+\item{CERW}{Cerulean Warbler.}
+\item{NOPA}{Northern Parula.}
+\item{MAWA}{Magnolia Warbler.}
+\item{BBWA}{Bay-breasted Warbler.}
+\item{BLBW}{Blackburnian Warbler.}
+\item{YWAR}{Yellow Warbler.}
+\item{CSWA}{Chestnut-sided Warbler.}
+\item{BLPW}{Blackpoll Warbler.}
+\item{BTBW}{Black-throated Blue Warbler.}
+\item{PAWA}{Palm Warbler.}
+\item{PIWA}{Pine Warbler.}
+\item{YRWA}{Yellow-rumped Warbler.}
+\item{PRAW}{Prairie Warbler.}
+\item{BTYW}{Black-throated Gray Warbler.}
+\item{TOWA}{Townsend's Warbler.}
+\item{BTNW}{Black-throated Green Warbler.}
+\item{CAWA}{Canada Warbler.}
+\item{WIWA}{Wilson's Warbler.}
+\item{YBCH}{Yellow-breasted Chat.}
+\item{SPTO}{Spotted Towhee.}
+\item{EATO}{Eastern Towhee.}
+\item{ATSP}{American Tree Sparrow.}
+\item{CHSP}{Chipping Sparrow.}
+\item{CCSP}{Clay-colored Sparrow.}
+\item{BRSP}{Brewer's Sparrow.}
+\item{FISP}{Field Sparrow.}
+\item{VESP}{Vesper Sparrow.}
+\item{LASP}{Lark Sparrow.}
+\item{LARB}{Lark Bunting.}
+\item{SAVS}{Savannah Sparrow.}
+\item{GRSP}{Grasshopper Sparrow.}
+\item{BAIS}{Baird's Sparrow.}
+\item{HESP}{Henslow's Sparrow.}
+\item{LCSP}{Le Conte's Sparrow.}
+\item{NSTS}{Nelson's Sparrow.}
+\item{FOSP}{Fox Sparrow.}
+\item{SOSP}{Song Sparrow.}
+\item{LISP}{Lincoln's Sparrow.}
+\item{SWSP}{Swamp Sparrow.}
+\item{WTSP}{White-throated Sparrow.}
+\item{HASP}{Harris's Sparrow.}
+\item{WCSP}{White-crowned Sparrow.}
+\item{GCSP}{Golden-crowned Sparrow.}
+\item{DEJU}{Dark-eyed Junco.}
+\item{SCTA}{Scarlet Tanager.}
+\item{WETA}{Western Tanager.}
+\item{NOCA}{Northern Cardinal.}
+\item{RBGR}{Rose-breasted Grosbeak.}
+\item{BHGR}{Black-headed Grosbeak.}
+\item{LAZB}{Lazuli Bunting.}
+\item{INBU}{Indigo Bunting.}
+\item{DICK}{Dickcissel.}
+\item{BOBO}{Bobolink.}
+\item{RWBL}{Red-winged Blackbird.}
+\item{EAME}{Eastern Meadowlark.}
+\item{WEME}{Western Meadowlark.}
+\item{YHBL}{Yellow-headed Blackbird.}
+\item{RUBL}{Rusty Blackbird.}
+\item{BRBL}{Brewer's Blackbird.}
+\item{COGR}{Common Grackle.}
+\item{BHCO}{Brown-headed Cowbird.}
+\item{OROR}{Orchard Oriole.}
+\item{BUOR}{Bullock's Oriole.}
+\item{BAOR}{Baltimore Oriole.}
+\item{GCRF}{Gray-crowned Rosy-Finch.}
+\item{PIGR}{Pine Grosbeak.}
+\item{PUFI}{Purple Finch.}
+\item{CAFI}{Cassin's Finch.}
+\item{HOFI}{House Finch.}
+\item{RECR}{Red Crossbill.}
+\item{WWCR}{White-winged Crossbill.}
+\item{CORE}{Common Redpoll.}
+\item{HORE}{Hoary Redpoll.}
+\item{PISI}{Pine Siskin.}
+\item{AMGO}{American Goldfinch.}
+\item{EVGR}{Evening Grosbeak.}
+\item{HOSP}{House Sparrow.}
+\item{HADU}{Harlequin Duck.}
+\item{GRAP}{Gray Partridge.}
+\item{RNEP}{Ring-necked Pheasant.}
+\item{LESP}{Leach's Storm-Petrel.}
+\item{BANO}{Barn Owl.}
+\item{GFLY}{Gray Flycatcher.}
+\item{EYWA}{Eastern Yellow Wagtail.}
 }
 }
 \source{
-...
+Intersection of the range maps of NatureServe (Ridgely et al. 2003)
+with the ecodistricts, made for Rousseu and Drolet (2017).
 }
 \usage{
 specodistricts
 }
 \description{
-Species ecodistricts association
+Presence of 373 bird species in each of the 1,021 ecodistricts of Canada
+during the breeding season. The interface (\code{\link[=rNest]{rNest()}}) uses it to map the
+range of a species.
 }
 \details{
-...
+A species is considered present in an ecodistrict when its breeding range
+overlaps it (Rousseu and Drolet 2017, Section 2.2). The range maps came from
+NatureServe and BirdLife International. The ecodistricts of a species are
+therefore a coarse version of its range, which can extend beyond the true
+limits.
+
+Not all the species have predicted dates: 335 have some in \link{predictions} and
+311 in \link{rnest_results}.
 }
 \examples{
-head(rNest::specodistricts)
+# number of ecodistricts in the range of the American Robin
+sum(rNest::specodistricts$AMRO)
+
+# species breeding in ecodistrict 431
+range431 <- rNest::specodistricts |> subset(ecodis == 431, -ecodis)
+names(range431)[unlist(range431)]
 }
 \references{
-...
+Ridgely, R.S., T.F. Allnutt, T. Brooks, D.K. McNicol, D.W.
+Mehlman, B.E. Young and J.R. Zook. 2003. Digital Distribution Maps of the
+Birds of the Western Hemisphere, version 1.0. NatureServe, Arlington,
+Virginia, USA.
+
+Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
+Canadian Wildlife Service, Technical Report Series No. 533.
+}
+\seealso{
+\link{ecodistrictscsv}, \link{birdgroupings}, \link{predictions}
 }
 \keyword{datasets}

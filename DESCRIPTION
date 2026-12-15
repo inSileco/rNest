@@ -43,7 +43,7 @@ Suggests:
     curl,
     janitor,
     knitr,
-    pdftools)
+    pdftools,
     readxl,
     rmarkdown,
     stringr,

@@ -3,32 +3,65 @@
 \docType{data}
 \name{predictions}
 \alias{predictions}
-\title{Model predictions}
+\title{Nesting dates predicted by species and ecodistrict (original package)}
 \format{
-A data frame with 239074 rows and 4 variables:
+A data frame with 239,074 rows (two per species and ecodistrict) and
+4 variables:
 \describe{
-\item{ecodistrict}{a numeric vector}
-\item{type}{a character vector}
-\item{species_code}{a character vector}
-\item{jul}{a numeric vector}
+\item{ecodistrict}{ecodistrict number (see \link{ecodistrictscsv}).}
+\item{type}{\code{"initiation"} (first egg, start of the nesting period) or
+\code{"fledging"} (departure from the nest, end of the nesting period).}
+\item{species_code}{4-letter AOU species code (\code{Species_ID} in
+\link{birdgroupings}).}
+\item{jul}{predicted date, in days since the start of the year (1 is
+January 1), with decimals.}
 }
 }
 \source{
-...
+Models of Francois Rousseu and Bruno Drolet, distributed with the
+original version of rNest.
 }
 \usage{
 predictions
 }
 \description{
-Model predictions
+Start and end of the nesting period of 335 species in 1,004 ecodistricts,
+predicted from the mean annual temperature. They are used by the prediction
+mode of the interface (\code{\link[=rNest]{rNest()}}).
 }
 \details{
-...
+The models are quantile regressions described in Chapter 2 of Rousseu and
+Drolet (2017). The dates of the first egg and of the departure from the nest,
+backcalculated with rNest, are explained by the species and by the mean
+annual temperature of the ecodistrict. The effect of the temperature depends
+on the migratory strategy, the tendency to breed early or late and the
+capacity to lay several clutches.
+
+Predictions are given for ecodistricts within the breeding range of the
+species (see \link{specodistricts}). There are none for the 17 ecodistricts
+without mean annual temperature.
+
+These are \strong{not} the published predictions, which are in \link{rnest_results}:
+\itemize{
+\item the dates differ. For the same species and ecodistrict, the published
+initiation is later (median of 3 days) and the published fledging earlier
+(median of 7 days). The quantiles used here are not documented;
+\item 24 species are only found here. They are the species whose models were
+rejected in the report because of their poor fit.
+}
 }
 \examples{
-head(rNest::predictions)
+# nesting period of the American Robin in ecodistrict 431
+rNest::predictions |>
+  subset(species_code == "AMRO" & ecodistrict == 431)
 }
 \references{
-...
+Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds
+in Canada. Canadian Wildlife Service, Technical Report Series No. 533,
+Environment and Climate Change Canada, Québec Region, Québec, Canada,
+xxii + 314 p. \url{https://publications.gc.ca/site/eng/9.843360/publication.html}
+}
+\seealso{
+\link{rnest_results}, \link{specodistricts}, \link{birdgroupings}
 }
 \keyword{datasets}

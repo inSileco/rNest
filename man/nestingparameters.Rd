@@ -3,42 +3,76 @@
 \docType{data}
 \name{nestingparameters}
 \alias{nestingparameters}
-\title{Canadian Bird Nesting Parameters}
+\title{Nesting parameters of seven bird species}
 \format{
-A data frame with 7 rows and 15 variables:
+A data frame with 7 rows (one per species) and 15 variables:
 \describe{
-\item{common_name}{a character vector}
-\item{clutch}{a numeric vector}
-\item{cmin}{a numeric vector}
-\item{cmax}{a numeric vector}
-\item{laying}{a numeric vector}
-\item{incub}{a numeric vector}
-\item{start}{a numeric vector}
-\item{rearing}{a numeric vector}
-\item{sp}{a character vector}
-\item{scientific_name}{a character vector}
-\item{nom_commun}{a character vector}
-\item{species_code}{a character vector}
-\item{data}{a character vector}
-\item{AOUsort}{a numeric vector}
-\item{remarks}{a character vector}
+\item{common_name}{English name.}
+\item{clutch}{estimated clutch size (number of eggs), used when the clutch
+size of a nest cannot be inferred from its visits.}
+\item{cmin}{minimum clutch size: a nest with fewer eggs is assumed to be
+in the laying stage.}
+\item{cmax}{maximum clutch size.}
+\item{laying}{laying interval: number of days between two consecutive
+eggs.}
+\item{incub}{length of the incubation, in days.}
+\item{start}{onset of the incubation: number of the egg with which it
+starts (1 for the first egg, 2 for the second, etc.), 998 for the
+penultimate egg or 999 for the last egg. It is 999 for the seven
+species.}
+\item{rearing}{number of days the young spend in the nest. It is 1 for
+species whose young leave the nest soon after hatching, such as the
+Mallard.}
+\item{sp}{4-letter AOU species code.}
+\item{scientific_name}{scientific name, missing for five species.}
+\item{nom_commun}{French name, missing for five species.}
+\item{species_code}{4-letter AOU species code, same as \code{sp}.}
+\item{data}{empty.}
+\item{AOUsort}{rank of the species in taxonomic order. The ranks differ
+from those of \code{AOU_Sort_Order} in \link{birdgroupings}.}
+\item{remarks}{empty.}
 }
 }
 \source{
-To be described
+Excerpt of the parameters compiled for Rousseu and Drolet (2017).
 }
 \usage{
 nestingparameters
 }
 \description{
-Nesting parameters of birds nesting in Canada
+Clutch size and length of the nesting stages of the seven species found in
+\link{nestwatch}. \code{\link[=chronology]{chronology()}} and \code{\link[=active.nest]{active.nest()}} use these parameters when
+none are given (\code{nparam = NULL}), and they show the format expected for other
+species.
 }
 \details{
-Values were adapted from the species BNA accounts (Birds of North America).
+The functions need \code{clutch}, \code{cmin}, \code{cmax}, \code{laying}, \code{incub}, \code{start} and
+\code{rearing}, along with the species code (\code{sp} and \code{species_code}). The other
+columns are informative.
+
+Rousseu and Drolet (2017) give the parameters they used for each species in
+Part 2 of their report. Clutch sizes (\code{clutch} and \code{cmin}) were inferred
+from the nest records, \code{clutch} being the most frequent number of eggs in
+most cases. The other parameters were largely compiled by Denis Lepage (Bird
+Studies Canada) from the Life Histories of North American Birds (Bent
+1919-1968), and completed with The Birds of North America Online.
+}
+\examples{
+rNest::nestingparameters[, c("sp", "clutch", "laying", "incub", "rearing")]
 }
 \references{
+Bent, A.C. 1919-1968. Life Histories of North American Birds.
+Smithsonian Institution, United States National Museum Bulletin, United
+States Government Printing Office.
+
+Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
+Canadian Wildlife Service, Technical Report Series No. 533.
+
 The Birds of North America Online (A. Poole, Ed.). Ithaca:
 Cornell Laboratory of Ornithology; Retrieved from The Birds of North America
 Online database, URL: http://bna.birds.cornell.edu/BNA/, AUG 2005.
+}
+\seealso{
+\code{\link[=chronology]{chronology()}}, \code{\link[=active.nest]{active.nest()}}, \link{nestwatch}
 }
 \keyword{datasets}

@@ -61,7 +61,125 @@ The objective of this project is to develop an updated, scientifically defensibl
 Backcalculation algorithm developed wir dR
 
 
+In terms of diversity, the nest records considered (n = 202,407) provide data for 335 (76%) of the 439 bird species known to nest in Canada (EC, 2015b), and cover 76% of federally protected species and 68% of non-federal species
+
+
+
+> The ten 6 most commonly recorded species (more than 3,000 records/species) account for just over one third of all nest observations.
+
+
+
+
+> For example, if there were two visits to a given nest and young and eggs were seen in the 10 nest during the first visit, but only eggs were seen during the second visit, the second visit could only be categorized as being in the “young”, “fledging” or “unknown” stage.
+
+--> why, we could have overlapping porcess, anyway that what it should be a the scale of more than one nest, but with a clutch size > 1, it is also true at the scale of one egg.
+
+> For example, if there were two visits to a given nest and young and eggs were seen in the 10 nest during the first visit, but only eggs were seen during the second visit, the second visit could only be categorized as being in the “young”, “fledging” or “unknown” stage.
+
+> When there was no information on the number of eggs, the stage code remained “eggs”. When there was no information on either the number of eggs or of young (i.e., -1, -1), it was assumed that eggs or young were present, but in unknown numbers.
+
+
+> Once the stage code “unknown” was given, all following observations were also considered as “unknown” and ignored by rNest when estimating chronologies
+
+
+
+> All analyses were run using R 3.1.1 (R Development Core Team, 2010), using the quantreg 5.05 package (Koenker, 2013) and the Frisch-Newton interior point method, to allow for faster parameter estimation. Confidence intervals around prediction curves were obtained by bootstrapping using the quantile method with subsets of 20,000 observations containing 10% of the initial dataset and 50 replicates.
+
+Not in the package...
+
+
+> Predictions for each species and for each ecodistrict are available on the Bird Studies Canada website under "Nesting Calendar Query Tool" in the NestWatch Program section
+
+
+Nesting Calendar Query Tool
+https://www.naturecounts.ca/apps/rnest/index.jsp?lang=EN
+
+
+> The work must consider:
+    • the incorporation of data coming from recent breeding bird atlases, eBird, nest-record, and other breeding-evidence data;
+    • the identification of a core nesting period representing approximately 80% of estimated nesting activity;
+    • the possibility of presenting weekly or other time-based estimates of nesting probability, relative nesting activity, or risk;
+    • the spatial scale at which nesting-calendar results can be reliably extrapolated, based on the underlying environmental covariate (e.g., mean annual temperature);
+    • whether mean annual temperature is the most appropriate environmental covariate to predict nesting phenology outside of the interpolation area;
+    • whether ecodistricts remain the most appropriate reporting unit or whether results can be produced at a finer spatial scale without creating an unsupported level of precision;
+    • whether a Bayesian hierarchical modelling framework can be used in place of the current approach;
+    • the most appropriate groups by which to share information among modelled species (e.g., phylogenetic groups, migratory strategy, foraging guild, nesting habitat) to make predictions for data poor species;
+    • limitations affecting geographic areas, species, or species groups with insufficient data.
+
+
 # Database
 
 
 # New database
+
+## Breeding bird atlas data
+
+### Content
+
+Breeding bird atlas data are distributed in the Bird Monitoring Data Exchange
+(BMDE) format used by NatureCounts, which extends Darwin Core with fields for
+protocol, effort and counts. Each record is one species reported on one
+checklist (`SamplingEventIdentifier`) in one atlas square
+(`SurveyAreaIdentifier`). The column that matters for phenology is
+`BreedingBirdAtlasCode`. It holds the highest breeding evidence the observer
+saw for that species on that checklist, in one of four categories: observed,
+possible, probable and confirmed
+([eBird breeding codes](https://ebird.org/atlasny/about/breeding-codes)).
+A description of all the columns is available in `atlas_cols.md`.
+
+The atlas records **evidence of breeding, not breeding success**. There is no
+column for the number of eggs or young:
+
+- the `NE` (nest with eggs) and `NY` (nest with young) codes say that a nest
+  held eggs or young, but not how many;
+- `ObservationCount` counts individuals, and the protocol asks observers to
+  include nestlings in the count for `NY`, so adults and young cannot be told
+  apart, and eggs are never counted;
+- a count of `0` is valid with `UN`, `NE` or `FL` (a nest or young found
+  without an adult), so it does not mean the species was absent;
+- the extra BMDE count columns (`ObservationCount2` to `6`) are not filled by
+  the atlas protocol, and nest contents only appear, if at all, as free text in
+  `FieldNotes` or `Remarks`.
+
+### Can atlas data be used with the chronology method?
+
+The back-calculation implemented in `chronology()` and `active.nest()`
+rebuilds the timeline of a single nest from repeated visits recording the
+number of eggs and young. Missing counts alone would not rule out the method:
+with `nact = TRUE`, `-1` marks an unknown number of eggs or young, and the
+species' mean clutch size from `nestingparameters` is used instead. The atlas
+codes that describe a nest could be encoded as follows:
+
+| Atlas code | `eggs` | `young` | Stage given by `id_stage()` |
+|---|---|---|---|
+| `NE` | -1 | 0 | eggs |
+| `NY` | 0 | -1 | young |
+| `ON` | -1 | -1 | active |
+| `UN`, `NB` | 0 | 0 | nest (upper bound only) |
+
+: Possible encoding of nest-related atlas codes for `chronology()`. {#tbl-atlas-codes}
+
+Atlas data are nevertheless not suited to the method, for three reasons:
+
+1. **There is no nest identifier.** The method works on repeated visits to
+   the same nest (`nest_id`). An atlas record is a species × checklist ×
+   square, and nothing links two checklists to the same nest.
+2. **Each nest would have a single visit.** The precision of the
+   back-calculation comes from changes between visits, such as a clutch
+   growing or a hatching date. With one visit and no counts, the estimate is
+   the observation date plus or minus the species' laying, incubation and
+   rearing periods, which adds nothing to the nesting parameters themselves.
+3. **Few codes give a nest stage.** Only `NE`, `NY` and `ON` place a nest in
+   a stage. `FL`, `FY` and `CF` show that young exist, but not whether they
+   are still in the nest, and the possible and probable codes say nothing
+   about the stage.
+
+Atlas data can still help in another way. The dates of confirmed codes (`NE`,
+`NY`, `FL`) for each species, across many squares and years, describe roughly
+when breeding happens and where. They could be used to check or calibrate
+nesting calendars built from nest records (`active.nest()` then
+`nesting.calendar()`), especially for species and regions with few nest
+records. Their limits must be kept in mind: a code is reported only when the
+behaviour is seen, so stages that are easy to detect (fledglings, adults
+carrying food) are over-represented, and the code is the highest one on the
+checklist, not every stage observed.

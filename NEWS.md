@@ -23,6 +23,10 @@
   without eggs is now estimated without this code. `chronology()` gives a
   warning, and `active.nest()` reports it in the column `warning`. Estimates of
   other nests are unchanged.
+* New dataset `rnest_results`: the nesting dates published by Birds Canada on
+  NatureCounts for 311 species, by ecodistrict.
+* The help pages of the datasets now describe every column, the sources and the
+  known limits of the data.
 
 
 

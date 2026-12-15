@@ -20,4 +20,5 @@ reference:
       - birdgroupings
       - ecodistrictscsv
       - predictions
+      - rnest_results
       - specodistricts
