@@ -1,8 +1,8 @@
 # Results recorded with the sp implementation (rNest 1.0.0), before the move
 # to sf, with the ecodistricts layer built by the app.
 ref_layer <- readRDS(test_path("fixtures", "layer_regions_sp.rds"))
-eco <- rNest::ecodistrictscsv  |>
-build_ecodistricts()
+eco <- rNest::ecodistrictscsv |>
+  build_ecodistricts()
 
 run_layer <- function(layer, ...) {
   tryCatch(
@@ -69,7 +69,9 @@ everywhere <- square(c(-150, -40), c(30, 80), name = "all")
 # draws on a null pdf device: no window, no file
 null_device <- function(...) grDevices::pdf(NULL)
 close_devices <- function(n) {
-  while (length(grDevices::dev.list()) > n) grDevices::dev.off()
+  while (length(grDevices::dev.list()) > n) {
+    grDevices::dev.off()
+  }
 }
 
 test_that("active.nest() fails without nests to assign to a region", {

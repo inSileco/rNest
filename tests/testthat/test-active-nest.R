@@ -140,15 +140,24 @@ test_that("active.nest() reports the nests that fail", {
 test_that("active.nest() reports laying codes without eggs, with the dates", {
   syn <- read_synthetic(test_path("fixtures"))
   bad <- data.frame(
-    nest_id = 1, species_code = "SOLO", visit_id = 1:4,
+    nest_id = 1,
+    species_code = "SOLO",
+    visit_id = 1:4,
     date = as.Date("2010-06-01") + c(0, 36, 37, 61),
-    eggs = c(0L, 1L, 0L, 0L), young = c(0L, 0L, 1L, 2L),
+    eggs = c(0L, 1L, 0L, 0L),
+    young = c(0L, 0L, 1L, 2L),
     status_code = c("AB", NA, "FR", NA)
   )
   good <- transform(bad, nest_id = 2, status_code = c("AB", NA, NA, NA))
   d <- rbind(bad, good)
   d[c("lat", "lon", "len_active", "span_error")] <- NA_real_
-  d[c("stage_code", "region", "initiation", "fledging", "warning")] <- NA_character_
+  d[c(
+    "stage_code",
+    "region",
+    "initiation",
+    "fledging",
+    "warning"
+  )] <- NA_character_
   expect_no_warning(
     ans <- active.nest(d, nparam = syn$params, progress = FALSE)
   )

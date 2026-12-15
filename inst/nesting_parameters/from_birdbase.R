@@ -29,16 +29,17 @@ rnest_dat <- birdgroupings[, 1:6] |>
     english_name = str_squish(english_name)
   )
 
-rnest_dat$latin_name[!(
-    tolower(rnest_dat$latin_name) %in% tolower(b_dat$latin_name) |
-      tolower(rnest_dat$english_name) %in% tolower(b_dat$english_name)
-)]
+rnest_dat$latin_name[
+  !(tolower(rnest_dat$latin_name) %in%
+    tolower(b_dat$latin_name) |
+    tolower(rnest_dat$english_name) %in% tolower(b_dat$english_name))
+]
 
 # "Larus thayeri" -> "Larus glaucoides"
 # "Ammodramus leconteii" -> "Ammospiza leconteii"
 # "Acanthis hornemanni" -> "Carduelis hornemanni"
 
-rnest_dat  <- rnest_dat |>
+rnest_dat <- rnest_dat |>
   mutate(
     latin_name = replace_values(
       latin_name,
@@ -50,7 +51,8 @@ rnest_dat  <- rnest_dat |>
 
 b_dat |>
   filter(
-    tolower(latin_name) %in% tolower(rnest_dat$latin_name) |
+    tolower(latin_name) %in%
+      tolower(rnest_dat$latin_name) |
       tolower(english_name) %in% tolower(rnest_dat$english_name)
   ) |>
   write.csv("birdbase_subset.csv")

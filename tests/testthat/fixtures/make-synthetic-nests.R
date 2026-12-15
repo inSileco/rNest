@@ -69,9 +69,13 @@ sim_nest <- function(p, noise, shift = -2:2) {
   }
   date <- sort(pick(window, min(n, length(window))))
 
-  eggs <- vapply(date, function(d) {
-    if (d < hatch) sum(laid <= d) else 0L
-  }, integer(1))
+  eggs <- vapply(
+    date,
+    function(d) {
+      if (d < hatch) sum(laid <= d) else 0L
+    },
+    integer(1)
+  )
   young <- ifelse(date >= hatch & date < fledge, clutch, 0L)
   young <- ifelse(young > 1 & runif(length(date)) < noise, young - 1L, young)
   young <- as.integer(young)

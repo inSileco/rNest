@@ -55,7 +55,10 @@ test_that("in_polygon() keeps the points inside a polygon, as splancs did", {
   star <- cbind(cos(a), sin(a))
   expect_true(rNest:::in_polygon(0, 0, star))
   # fewer than 3 vertices
-  expect_equal(rNest:::in_polygon(c(0, 1), c(0, 1), square[1:2, ]), c(FALSE, FALSE))
+  expect_equal(
+    rNest:::in_polygon(c(0, 1), c(0, 1), square[1:2, ]),
+    c(FALSE, FALSE)
+  )
   expect_equal(rNest:::in_polygon(0, 0, matrix(numeric(0), ncol = 2)), FALSE)
 })
 

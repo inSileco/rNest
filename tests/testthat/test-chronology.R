@@ -58,18 +58,31 @@ test_that("chronology() follows the parameters of a simple nest", {
   # 4 eggs laid from June 1 to 4, incubated from the last egg for 13 days,
   # and young that stay 14 days. Seen on the first and last eggs.
   params <- data.frame(
-    sp = "PASS", species_code = "PASS",
-    clutch = 4, cmin = 2, cmax = 6,
-    laying = 1, incub = 13, start = 999, rearing = 14
+    sp = "PASS",
+    species_code = "PASS",
+    clutch = 4,
+    cmin = 2,
+    cmax = 6,
+    laying = 1,
+    incub = 13,
+    start = 999,
+    rearing = 14
   )
   y <- data.frame(
-    nest_id = 1, species_code = "PASS", visit_id = 1:2,
+    nest_id = 1,
+    species_code = "PASS",
+    visit_id = 1:2,
     date = c("2010-06-01", "2010-06-04"),
-    eggs = c(1L, 4L), young = 0L, status_code = NA
+    eggs = c(1L, 4L),
+    young = 0L,
+    status_code = NA
   )
   ans <- chronology(y, nparam = params, details = TRUE)
-  expect_equal(range(ans), as.Date(c("2010-06-01", "2010-06-30")),
-    ignore_attr = TRUE)
+  expect_equal(
+    range(ans),
+    as.Date(c("2010-06-01", "2010-06-30")),
+    ignore_attr = TRUE
+  )
   expect_equal(
     c(table(names(ans))[c("laying", "incubation", "young")]),
     c(laying = 3, incubation = 13, young = 14)
@@ -92,9 +105,12 @@ test_that("chronology() takes rel.flex = NULL for a proportional adjustment", {
 
 # An egg, then young only, with a laying code on the first visit with young.
 fresh_young <- data.frame(
-  nest_id = 1, species_code = "SOLO", visit_id = 1:4,
+  nest_id = 1,
+  species_code = "SOLO",
+  visit_id = 1:4,
   date = as.Date("2010-06-01") + c(0, 36, 37, 61),
-  eggs = c(0L, 1L, 0L, 0L), young = c(0L, 0L, 1L, 2L),
+  eggs = c(0L, 1L, 0L, 0L),
+  young = c(0L, 0L, 1L, 2L),
   status_code = c("AB", NA, "FR", NA)
 )
 
@@ -114,9 +130,12 @@ test_that("chronology() keeps laying codes without eggs that do no harm", {
   # ignoring the code would move the dates of this nest
   params <- read_synthetic(test_path("fixtures"))$params
   y <- data.frame(
-    nest_id = 1, species_code = "PASS", visit_id = 1:5,
+    nest_id = 1,
+    species_code = "PASS",
+    visit_id = 1:5,
     date = as.Date("2010-06-01") + c(0, 1, 11, 25, 40),
-    eggs = c(3L, 0L, 1L, 0L, 0L), young = c(0L, 2L, 1L, 1L, 2L),
+    eggs = c(3L, 0L, 1L, 0L, 0L),
+    young = c(0L, 2L, 1L, 1L, 2L),
     status_code = c(NA, "FR", "AB", NA, NA)
   )
   expect_no_warning(ans <- chronology(y, nparam = params))

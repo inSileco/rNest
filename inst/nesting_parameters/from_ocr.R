@@ -82,7 +82,11 @@ idx_end <- idx_end[idx_end > idx_start][1] - 1
 idx_lines <- unlist(strsplit(txt[idx_start:idx_end], "\n"))
 idx_m <- unlist(regmatches(
   idx_lines,
-  gregexpr("[A-Z][A-Za-z'’ -]*?[A-Za-z'’]\\s*\\.{2,}\\s*\\d{1,3}", idx_lines, perl = TRUE)
+  gregexpr(
+    "[A-Z][A-Za-z'’ -]*?[A-Za-z'’]\\s*\\.{2,}\\s*\\d{1,3}",
+    idx_lines,
+    perl = TRUE
+  )
 ))
 index <- data.frame(
   english = trimws(sub("\\s*\\.{2,}.*$", "", idx_m)),
@@ -157,7 +161,11 @@ parse_header <- function(w) {
   tok <- tok[nzchar(tok)]
   ip <- tail(grep("^n?fed$", tok, ignore.case = TRUE), 1)
   if (length(ip)) {
-    out$protection <- if (grepl("^n", tok[ip], ignore.case = TRUE)) "NFed" else "Fed"
+    out$protection <- if (grepl("^n", tok[ip], ignore.case = TRUE)) {
+      "NFed"
+    } else {
+      "Fed"
+    }
     tok <- tok[seq_len(ip - 1)]
   }
   is_hab <- grepl("^(fo|op|we)(/(fo|op|we))*$", tok, ignore.case = TRUE)
@@ -189,7 +197,8 @@ header_problems <- function(h, cand) {
     is.na(h$species_code) || !grepl("^[A-Z]{4}(/[A-Z]{4})*$", h$species_code),
     is.na(h$habitat),
     is.na(h$protection),
-    is.na(h$scientific_name) || !grepl("^[A-Z][a-z]+ [a-z]+$", h$scientific_name),
+    is.na(h$scientific_name) ||
+      !grepl("^[A-Z][a-z]+ [a-z]+$", h$scientific_name),
     !length(cand) || min(adist(h$english, cand, ignore.case = TRUE)) > 2
   )
 }
@@ -203,7 +212,10 @@ read_header <- function(im, cand) {
   best <- NULL
   for (k in seq_along(HEADER_SETTINGS)) {
     st <- HEADER_SETTINGS[[k]]
-    w <- ocr_data(image_resize(im, sprintf("%d%%", 100 * st[1])), engine = header_engines[[k]])
+    w <- ocr_data(
+      image_resize(im, sprintf("%d%%", 100 * st[1])),
+      engine = header_engines[[k]]
+    )
     w <- w[grepl("[[:alnum:]]", w$word), ]
     if (nrow(w) < 4) {
       next
@@ -225,7 +237,14 @@ read_header <- function(im, cand) {
 # starting with 1 is an I read as 1. If the strict pattern fails, a looser one
 # skips stray characters (e.g. "MCS5") and the row is flagged.
 parse_params <- function(x) {
-  out <- c(clutch = NA, cmin = NA, incub = NA, rearing = NA, start = NA, laying = NA)
+  out <- c(
+    clutch = NA,
+    cmin = NA,
+    incub = NA,
+    rearing = NA,
+    start = NA,
+    laying = NA
+  )
   attr(out, "loose") <- FALSE
   x <- gsub("\\s+", "", chartr("Oo", "00", x))
   strict <- "C(\\d+)-?MC(\\d+)-?([Il1|]?\\d+)-?R(\\d+)-?S(blast|last|\\d+)-?L(\\d+)"
@@ -247,7 +266,11 @@ parse_params <- function(x) {
 }
 
 start_code <- function(x) {
-  ifelse(x == "last", 999, ifelse(x == "blast", 998, suppressWarnings(as.numeric(x))))
+  ifelse(
+    x == "last",
+    999,
+    ifelse(x == "blast", 998, suppressWarnings(as.numeric(x)))
+  )
 }
 
 # ---- Read every account -----------------------------------------------------
@@ -353,7 +376,9 @@ for (i in which(malformed(res$species_code, "^[A-Z]{4}(/[A-Z]{4})*$"))) {
 for (i in which(malformed(res$habitat, "^(Fo|Op|We)(/(Fo|Op|We))*$"))) {
   add_check(i, "habitat not read")
 }
-for (i in which(is.na(res$protection))) add_check(i, "protection not read")
+for (i in which(is.na(res$protection))) {
+  add_check(i, "protection not read")
+}
 for (i in which(malformed(res$scientific_name, "^[A-Z][a-z]+ [a-z]+$"))) {
   add_check(i, "scientific name malformed")
 }
@@ -366,7 +391,10 @@ if (!is.null(bg)) {
     } else {
       sci <- bg$Scientific_Name[bg$Species_ID == codes[1]]
       if (!res$scientific_name[i] %in% sci) {
-        add_check(i, paste0("scientific name differs from birdgroupings (", sci[1], ")"))
+        add_check(
+          i,
+          paste0("scientific name differs from birdgroupings (", sci[1], ")")
+        )
       }
     }
   }
@@ -377,11 +405,21 @@ for (i in which(is.na(res$clutch) & !grepl("(NA)", res$check, fixed = TRUE))) {
 }
 ok <- !is.na(res$clutch)
 out_of <- function(x, lo, hi) ok & !(x >= lo & x <= hi)
-for (i in which(out_of(res$clutch, 1, 20))) add_check(i, "clutch out of range")
-for (i in which(ok & !(res$cmin >= 1 & res$cmin <= res$clutch))) add_check(i, "cmin out of range")
-for (i in which(out_of(res$incub, 10, 60))) add_check(i, "incubation out of range")
-for (i in which(out_of(res$rearing, 1, 100))) add_check(i, "rearing out of range")
-for (i in which(out_of(res$laying, 1, 7))) add_check(i, "laying interval out of range")
+for (i in which(out_of(res$clutch, 1, 20))) {
+  add_check(i, "clutch out of range")
+}
+for (i in which(ok & !(res$cmin >= 1 & res$cmin <= res$clutch))) {
+  add_check(i, "cmin out of range")
+}
+for (i in which(out_of(res$incub, 10, 60))) {
+  add_check(i, "incubation out of range")
+}
+for (i in which(out_of(res$rearing, 1, 100))) {
+  add_check(i, "rearing out of range")
+}
+for (i in which(out_of(res$laying, 1, 7))) {
+  add_check(i, "laying interval out of range")
+}
 for (i in which(ok & res$start_code < 998 & res$start_code > res$clutch)) {
   add_check(i, "incubation starts after the last egg")
 }
@@ -399,7 +437,11 @@ if (length(miss)) {
 
 # ---- Save -------------------------------------------------------------------
 flagged <- which(nzchar(res$check))
-unlink(list.files(REVIEW_DIR, pattern = "^p\\d{3}_\\d_.*\\.png$", full.names = TRUE))
+unlink(list.files(
+  REVIEW_DIR,
+  pattern = "^p\\d{3}_\\d_.*\\.png$",
+  full.names = TRUE
+))
 if (length(flagged)) {
   dir.create(REVIEW_DIR, recursive = TRUE, showWarnings = FALSE)
   for (i in flagged) {
@@ -407,7 +449,12 @@ if (length(flagged)) {
       crops[[i]],
       file.path(
         REVIEW_DIR,
-        sprintf("p%03d_%d_%s.png", res$report_page[i], res$slot[i], gsub("\\W", "-", res$species_code[i]))
+        sprintf(
+          "p%03d_%d_%s.png",
+          res$report_page[i],
+          res$slot[i],
+          gsub("\\W", "-", res$species_code[i])
+        )
       ),
       format = "png"
     )
@@ -415,10 +462,27 @@ if (length(flagged)) {
 }
 
 cols <- c(
-  "english", "scientific_name", "species_code", "habitat", "protection",
-  "clutch", "cmin", "incub", "rearing", "start", "start_code", "laying",
-  "report_page", "pdf_page", "slot", "english_ocr", "header_ocr",
-  "header_conf", "params_ocr", "params_ocr_alt", "check"
+  "english",
+  "scientific_name",
+  "species_code",
+  "habitat",
+  "protection",
+  "clutch",
+  "cmin",
+  "incub",
+  "rearing",
+  "start",
+  "start_code",
+  "laying",
+  "report_page",
+  "pdf_page",
+  "slot",
+  "english_ocr",
+  "header_ocr",
+  "header_conf",
+  "params_ocr",
+  "params_ocr_alt",
+  "check"
 )
 res <- res[, cols]
 dir.create(dirname(OUTPUT), recursive = TRUE, showWarnings = FALSE)

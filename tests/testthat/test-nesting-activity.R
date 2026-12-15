@@ -68,7 +68,9 @@ draw_null <- function(expr) {
   n <- length(grDevices::dev.list())
   on.exit({
     options(old)
-    while (length(grDevices::dev.list()) > n) grDevices::dev.off()
+    while (length(grDevices::dev.list()) > n) {
+      grDevices::dev.off()
+    }
   })
   force(expr)
 }

@@ -2128,7 +2128,11 @@ app_chooseecodistrict <- function(app) {
     )
     pol <- draw_poly()
     if (nrow(pol) >= 2) {
-      plot_layer(app$ecodistricts, xlim = range(pol[, 1]), ylim = range(pol[, 2]))
+      plot_layer(
+        app$ecodistricts,
+        xlim = range(pol[, 1]),
+        ylim = range(pol[, 2])
+      )
     }
   }
   if (l$backsp) {
