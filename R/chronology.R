@@ -28,8 +28,8 @@
 #' the laying stage.
 #' @param rel.flex Determines the amount of variation that will be attributed
 #' to the incubation period when the length of the observed incubation+rearing
-#' period differ from the theoretical length. When set to `NULL`, the
-#' relative adjustement of the incubation and the rearing period will be
+#' period differ from the theoretical length. When set to `NULL` (or `FALSE`),
+#' the relative adjustement of the incubation and the rearing period will be
 #' proportional to their theoretical lengths. Otherwise, a `vector` of two
 #' proportions determining the amount of variation that will be attributed to
 #' the incubation period when the observed length of the incubation+rearing
@@ -49,6 +49,11 @@
 #' hatching=c("PI","CR"))`).
 #'
 #' @return Usually a `vector` (see argument `details`)
+#'
+#' @section Laying codes without eggs:
+#' A status code that means laying, given to a visit without eggs, can make the
+#' estimation impossible. When it does, the code is ignored and a warning is
+#' given: the visits of this nest should be checked.
 #'
 #' @note In general, the [active.nest()] function should be used
 #' instead because it applies to several nests. The [chronology()]
@@ -75,7 +80,6 @@ chronology <- function(
   if (!identical(class(dat), "data.frame")) {
     dat <- as.data.frame(dat)
   }
-  #if(!all(sort(dat$date)==dat$date)){return(c(NA,NA,"weird dates or visit id and dates not matching"))} # this thing here needs the visit_id column in the original data check nest 322498
   ### associating status code with stage code
   if (is.null(lsc)) {
     lsc <- list(
@@ -86,12 +90,9 @@ chronology <- function(
       fledge = c("RF", "SL", "SY", "YC", "LB", "ON", "EX")
     )
   }
-  if (!is.null(lsc)) {
-    dat$stage_code <- sub_list(dat$status_code, lsc)
-  }
-
+  visits <- dat
+  dat$stage_code <- sub_list(dat$status_code, lsc)
   dat$stage_code <- id_stage(dat, nact = nact)
-  #print(subset(dat,select=c(eggs,young,stage_code)))
   rownames(dat) <- 1:nrow(dat) # to create stage_code in dattest
   dattest <- dat # to have the stage codes for the test version
 
@@ -120,7 +121,6 @@ chronology <- function(
         names(dat)
     )
   ) {
-    #species<-read.csv("species2precocial.csv",header=T,stringsAsFactors=FALSE)
     if (!is.null(nparam)) {
       species <- nparam
     } else {
@@ -165,14 +165,10 @@ chronology <- function(
   }
   unknown <- FALSE
   if (any(c(dat$eggs, dat$young) < 0)) {
-    if (all(c(dat$eggs, dat$young) %in% c(0, -1))) {
-      unknown <- TRUE
-    }
     predat <- unknown_nbeggs(dat)
     dat <- predat$dat
     unknown <- predat$unknown
   }
-  #print(dat)
   if (is.character(dat)) {
     return(c(NA, NA, dat, NA, NA))
   }
@@ -180,17 +176,15 @@ chronology <- function(
   dat$date <- as.Date(dat$date)
   # from eggs observations, save only lines with status codes meaning laying
 
-  if (!is.null(lsc)) {
-    # this to keep lines with laying status_codes in the eggs observations because they will be ordered first
-    temp_ordre <- sub_list(dat$status_code, lsc)
-    temp_ordre <- ifelse(
-      !is.na(temp_ordre),
-      ifelse(temp_ordre != "laying", NA, temp_ordre),
-      NA
-    )
-    if (any(which(temp_ordre == "laying"))) {
-      dat <- dat[order(dat$date, dat$visit_id, temp_ordre, na.last = TRUE), ]
-    }
+  # this to keep lines with laying status_codes in the eggs observations because they will be ordered first
+  temp_ordre <- sub_list(dat$status_code, lsc)
+  temp_ordre <- ifelse(
+    !is.na(temp_ordre),
+    ifelse(temp_ordre != "laying", NA, temp_ordre),
+    NA
+  )
+  if (any(which(temp_ordre == "laying"))) {
+    dat <- dat[order(dat$date, dat$visit_id, temp_ordre, na.last = TRUE), ]
   }
 
   ordre <- c("nest", "active", "eggs", "young", "hatch", "fledge")
@@ -209,16 +203,19 @@ chronology <- function(
       matrix(c(dat$eggs, dat$young), ncol = 2),
       1,
       function(i) {
-        #print(i)
         if (i[1] == (-1) && i[2] == (-1)) {
           1
         } else {
+          # NOTE: identical(i[1], -1) is FALSE for an integer -1, so when only
+          # one of the counts is unknown, it adds -1 to progobs if the counts
+          # are integers (as in nestwatch) and 1 if they are doubles. The dates
+          # can differ. Known and left as is: `==`, as used below for
+          # nact = FALSE, would change the estimates made from integer counts.
           ifelse(identical(i[1], -1), 1, i[1]) +
             ifelse(identical(i[2], -1), 1, i[2])
         }
       }
     ))
-    #print(progobs)
   } else {
     progobs <- max(
       ifelse(dat$eggs == (-1), 1, dat$eggs) +
@@ -244,10 +241,6 @@ chronology <- function(
     prog <- dat$clutch[1]
   }
   if (minclutch & prog < dat$cmin[1] & all(dat$stage_code == "eggs")) {
-    lran <- range(dat$date[dat$stage_code == "eggs"])
-    #oe<-unique(dat$eggs[dat$stage_code=="eggs"])
-    #if(length(oe)==1 & min(oe)<dat$cmin[1]
-
     lran <- as.Date(range(dat$date[
       dat$stage_code == "eggs" & dat$eggs == prog
     ]))
@@ -256,29 +249,25 @@ chronology <- function(
     }
   }
 
-  if (!is.null(lsc)) {
-    ### add 2013-11-07 for fresh eggs code (FR) and laying status codes
-    codes <- sub_list(dat$status_code, lsc) ### if the last observation is a fresh egg, completes the laying sequence up to the modal clutch and changes prog
-    wcodes <- which(codes == "laying") ### if a species has 3 fresh eggs and a laing interval more than 1 days, problem it won't go up to the modal clutch, but really difficult to consider
-    if (any(wcodes)) {
-      nb <- dat$eggs[max(wcodes)]
-      if (nb == prog & max(wcodes) == nrow(dat)) {
-        prog <- max(dat$clutch[1], prog) # chooses the max if fresh egg not the max
-      }
+  ### add 2013-11-07 for fresh eggs code (FR) and laying status codes
+  codes <- sub_list(dat$status_code, lsc) ### if the last observation is a fresh egg, completes the laying sequence up to the modal clutch and changes prog
+  wcodes <- which(codes == "laying") ### if a species has 3 fresh eggs and a laing interval more than 1 days, problem it won't go up to the modal clutch, but really difficult to consider
+  if (any(wcodes)) {
+    nb <- dat$eggs[max(wcodes)]
+    if (nb == prog & max(wcodes) == nrow(dat)) {
+      prog <- max(dat$clutch[1], prog) # chooses the max if fresh egg not the max
     }
   }
 
-  if (dat$start[1] == 999) {
-    egg_start <- prog
+  # 999: incubation starts with the last egg; 998: with the one before
+  egg_start <- if (dat$start[1] == 999) {
+    prog
+  } else if (dat$start[1] == 998) {
+    prog - 1
+  } else {
+    min(dat$start[1], prog)
   }
-  if (dat$start[1] == 998) {
-    egg_start <- prog - 1
-  }
-  if (dat$start[1] < 998) {
-    egg_start <- min(dat$start[1], prog)
-  }
-
-  egg_start <- ifelse(egg_start <= 0, 1, egg_start)
+  egg_start <- max(egg_start, 1)
   dat <- data.frame(
     dat,
     egg_start = rep(egg_start, nrow(dat)),
@@ -290,8 +279,6 @@ chronology <- function(
   egg <- lay + inc # for nests that only have unknown numbers
   rear <- dat$rearing[1] # attention ce rearing est dans le species info il ne faut pas le changer avec la confusion possible avec le young
 
-  ######when nests are only considered active, maube put in id_stage fucntion
-  #dattest$stage_code[which(dattest$eggs<0 & dattest$young<0 & dattest$stage_code!="unknown")]<-"active"
   #egg stage id
   weggs <- which(dat$stage_code == "eggs")
   if (any(weggs) && !unknown) {
@@ -308,13 +295,44 @@ chronology <- function(
   layobs <- if (unknown) {
     list(period = NULL, beg_end = NULL)
   } else {
-    stage_obs(
-      dat,
-      period = "laying",
-      prog = prog,
-      upperbound = upperbound,
-      lsc = lsc
+    no_eggs <- which(
+      sub_list(visits$status_code, lsc) == "laying" & visits$eggs == 0
     )
+    tryCatch(
+      stage_obs(
+        dat,
+        period = "laying",
+        prog = prog,
+        upperbound = upperbound,
+        lsc = lsc
+      ),
+      error = function(e) if (length(no_eggs)) NULL else stop(e)
+    )
+  }
+  # laying codes on visits without eggs made the laying impossible to estimate:
+  # start again without these codes.
+  # NOTE: only done on failure, to stay as close as possible to previous
+  # results. Such a code also affects nests that can be estimated: id_stage()
+  # can take a visit with young only for a visit with eggs, which moves the
+  # dates (fledging can be weeks late). Known and left as is, without a warning:
+  # ignoring the code there would change existing estimates, and
+  # nesting.activity() leaves out the nests that have a warning.
+  if (is.null(layobs)) {
+    warning(warningCondition(
+      "laying code without eggs (ignored)",
+      class = "rNest_laying_code"
+    ))
+    visits$status_code[no_eggs] <- NA
+    return(chronology(
+      visits,
+      details = details,
+      nparam = nparam,
+      test = test,
+      minclutch = minclutch,
+      rel.flex = rel.flex,
+      nact = nact,
+      lsc = lsc
+    ))
   }
   incobs <- stage_obs(
     dat,
@@ -408,7 +426,6 @@ chronology <- function(
         rearobs$beg_end
       )
     )
-    lon <- length(lobs$period)
   }
   #modifying nesting parameters according to observations
 
@@ -465,8 +482,6 @@ chronology <- function(
   # the following part to adjust nesting periods when a nest stage code is given
   if (!is.null(upperbound)) {
     if (any(dat$stage_code %in% c("hatch", "young", "fledge"))) {
-      #print(upperbound+lay)
-      #print(min(dat$date[dat$stage_code%in%c("young","fledge")]))
       temp <- abs(as.numeric(difftime(
         upperbound + lay,
         min(dat$date[dat$stage_code %in% c("hatch", "young", "fledge")])
@@ -663,17 +678,12 @@ chronology <- function(
           }
         }
       } else {
-        #print("what")
         inc <- min(span(incobs$period[1], rearobs$period[1] - 1), inc)
         if (
           any(rearobs$beg_end == "E") ||
             span(min(incobs$period), max(rearobs$period)) > inc + rear
         ) {
-          #if(rearobs$beg_end[length(rearobs$period)]=="E"){
           increar <- span(incobs$period[1], max(rearobs$period))
-          #}else{
-          #increar<-inc+rear
-          #}
           disp <- dispatch(
             inct = dat$incub[1],
             reart = dat$rearing[1],
@@ -689,17 +699,6 @@ chronology <- function(
     }
     x2 <- x1 + lay + inc + rear - 1
     active <- seq.Date(x1, x2, by = 1)
-    #overlap<-length(intersect(seq.Date(x1,x1+lay+inc-1,by=1),rearobs$period)) # vieux overlap!!! if incubation overlaps rearing, this "buffs" incubation
-    #overlap<-length(which(seq.Date(x1,x1+lay+inc-1,by=1)>=rearobs$period[1]))
-    #if(overlap>=inc){return(c(NA,NA,"possible renesting or inconsistent observations"))}
-    #x2<-if(lobs$beg_end[lon]=="E"){lobs$period[lon]}else{max(lobs$period[lon],x1+length(l)-1-overlap)}
-    #active<-seq.Date(x1,x2,by=1)
-    #nbrear<-as.numeric(difftime(x2,x1))+1-lay-inc+overlap
-    #if(nbrear<1){return(c(NA,NA,"possible renesting or inconsistent observations"))}
-    #increar<-inc-overlap+nbrear
-    #inc<-ifelse(increar>inc+rear,round(increar*(inc/(inc+rear))),inc-overlap) #to make period augmentation proportional in both period
-    #inc<-ifelse(increar>inc+rear,dispatch(inct=dat$incub[1],reart=dat$rearing[1],incmin=inc,rearmin=rear,increar=increar)[1],inc-overlap) # 2011-10-07 new version with dispatch
-    #rear<-increar-inc
     names(active) <- c(
       rep("laying", lay),
       rep("incubation", inc),
@@ -740,11 +739,7 @@ chronology <- function(
           x1 <- upperbound
         }
       }
-      x2 <- if (lobs$beg_end[lon] == "E" && names(lobs$period)[m] == "young") {
-        lobs$period[m]
-      } else {
-        x1 + length(l) - 1
-      }
+      x2 <- x1 + length(l) - 1
       active <- seq.Date(x1, x2, by = 1)
       names(active) <- c(
         rep("laying", lay),
@@ -760,21 +755,6 @@ chronology <- function(
         if (ll < rear) {
           rear <- ll
         }
-        increar <- abs(
-          as.numeric(difftime(min(lobs$period), max(lobs$period)))
-        ) +
-          1 -
-          ifelse(unknown, lay, 0)
-        #if(!is.null(upperbound) & increar<(inc+rear)){
-        #     inct<-dat$incub[1]
-        #     reart<-dat$rearing[1]
-        #     incmin<-length(ww)-ifelse(unknown,lay,0)
-        #     rearmin<-length(which(names(lobs$period)=="young"))
-        #     disp<-dispatch(inct=inct,reart=reart,incmin=incmin,rearmin=rearmin,increar=increar)
-        #     inc<-disp[1]
-        #     rear<-disp[2]
-        #     egg<-lay+inc
-        #     }
       }
       x1 <- lobs$period[m] - ifelse(unknown, egg, lay + inc) - rear + 1
       if (!is.null(upperbound)) {
@@ -812,8 +792,6 @@ chronology <- function(
   }
   if (is.na(m)) {
     if (identical(unique(names(lobs$period)), c(estage, "young"))) {
-      #if(all(unique(names(lobs$period))==c(estage,"young"))){  #old version
-      #L<-as.numeric(difftime(max(lobs$period),min(lobs$period)))+1  #old version
       L <- span(lobs$period)
       if (L <= ifelse(unknown, egg + rear, inc + rear)) {
         if (!unknown) {

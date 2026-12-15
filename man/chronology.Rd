@@ -44,8 +44,8 @@ the laying stage.}
 
 \item{rel.flex}{Determines the amount of variation that will be attributed
 to the incubation period when the length of the observed incubation+rearing
-period differ from the theoretical length. When set to \code{NULL}, the
-relative adjustement of the incubation and the rearing period will be
+period differ from the theoretical length. When set to \code{NULL} (or \code{FALSE}),
+the relative adjustement of the incubation and the rearing period will be
 proportional to their theoretical lengths. Otherwise, a \code{vector} of two
 proportions determining the amount of variation that will be attributed to
 the incubation period when the observed length of the incubation+rearing
@@ -81,6 +81,13 @@ instead because it applies to several nests. The \code{\link[=chronology]{chrono
 function is mostly there to simplify the code and is mostly intended to be
 used inside the \code{\link[=active.nest]{active.nest()}} function.
 }
+\section{Laying codes without eggs}{
+
+A status code that means laying, given to a visit without eggs, can make the
+estimation impossible. When it does, the code is ignored and a warning is
+given: the visits of this nest should be checked.
+}
+
 \seealso{
 \code{\link[=active.nest]{active.nest()}}, \code{\link[=rNest]{rNest()}}
 }

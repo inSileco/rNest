@@ -140,7 +140,7 @@ dispatch <- function(
   r <- (increar - incmin):rearmin
   i <- incmin:(incmin + length(r) - 1)
   m <- matrix(c(i, r), ncol = 2)
-  if (is.logical(rel.flex)) {
+  if (is.null(rel.flex) || is.logical(rel.flex)) {
     dif <- apply(m, 1, function(x) {
       abs(x[1] / increar - (inct / (inct + reart)))
     })

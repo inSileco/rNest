@@ -129,7 +129,8 @@ A \code{\link[=data.frame]{data.frame()}} with the following columns:
 \item \code{initiation}: estimated initiation date (character)
 \item \code{fledging}: estimated fledging date or of departure from the nest date
 (character)
-\item \code{warning}: warning encountered when backcalculating
+\item \code{warning}: warning encountered when backcalculating. Dates are usually
+missing when there is one, except with \code{"laying code without eggs (ignored)"} (see \code{\link[=chronology]{chronology()}})
 }
 }
 \description{

@@ -87,7 +87,9 @@
 #' * `initiation`: estimated initiation date (character)
 #' * `fledging`: estimated fledging date or of departure from the nest date
 #'   (character)
-#' * `warning`: warning encountered when backcalculating
+#' * `warning`: warning encountered when backcalculating. Dates are usually
+#'   missing when there is one, except with `"laying code without eggs
+#'   (ignored)"` (see [chronology()])
 #'
 #' @note To be described
 #' @author Francois Rousseu <francoisrousseu@@hotmail.com>
@@ -581,19 +583,30 @@ active.nest <- function(
       "span_error"
     )]
   } else {
+    # warnings about nests for which dates are estimated
+    notes <- rep(NA_character_, nrow(res))
+    chronology_note <- function(i, ...) {
+      withCallingHandlers(
+        chronology(...),
+        rNest_laying_code = function(w) {
+          notes[i] <<- conditionMessage(w)
+          invokeRestart("muffleWarning")
+        }
+      )
+    }
     for (i in 1:nrow(res)) {
       x <- by_nest[[as.character(res$id[i])]]
 
       if (
         class(try(
-          ans <- chronology(x, details = FALSE, test = FALSE, ...),
+          ans <- chronology_note(i, x, details = FALSE, test = FALSE, ...),
           silent = TRUE
         )) ==
           "try-error"
       ) {
         if (error) {
           print(paste("nest_id", id[i]))
-          ans <- chronology(x, details = FALSE, test = FALSE, ...)
+          ans <- chronology_note(i, x, details = FALSE, test = FALSE, ...)
         } else {
           error_id <- c(error_id, id[i])
           ans <- c(NA, NA, "nest generated an error message", NA, NA)
@@ -616,6 +629,10 @@ active.nest <- function(
       span_error = res2[, 5],
       stringsAsFactors = FALSE
     )
+    noted <- !is.na(notes) & is.na(res2$warning)
+    if (any(noted)) {
+      res2$warning[noted] <- notes[noted]
+    }
   }
   assign("error_id", error_id, envir = .GlobalEnv)
   # back to a plain data.frame, which active.nest() returns

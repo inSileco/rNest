@@ -17,6 +17,12 @@
   `active.nest()` with `nparam = NULL` now use the package's
   `nestingparameters` instead of a copy in the global environment, and
   `rNest()`/`rNid()` no longer load the datasets into the global environment.
+* `chronology(rel.flex = NULL)` now adjusts the incubation and the rearing in
+  proportion to their lengths, as documented, instead of failing.
+* A nest that could not be estimated because of a laying code (`FR`) on a visit
+  without eggs is now estimated without this code. `chronology()` gives a
+  warning, and `active.nest()` reports it in the column `warning`. Estimates of
+  other nests are unchanged.
 
 
 

@@ -71,7 +71,12 @@ laying <- function(dat, prog, result = TRUE, upperbound = NULL, lsc = lsc) {
 
   incomplete <- FALSE
   if (!is.na(bloc)) {
-    wmax <- max(which(eth == names(obs)[length(obs)]))
+    wmax <- which(eth == names(obs)[length(obs)])
+    if (!length(wmax)) {
+      # a visit without eggs, taken as laying because of its status code
+      stop("the last visit of the laying has no eggs")
+    }
+    wmax <- max(wmax)
     aj <- unique(c(1:wmax, wmax:(wmax + span(max(obs), bloc) - 2)))
     if (length(aj) < length(eth)) {
       eth <- eth[aj]

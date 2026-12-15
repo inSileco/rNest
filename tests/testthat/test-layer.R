@@ -58,3 +58,97 @@ test_that("a layer can be given as an sp object", {
     run_layer(eco, id = "breeding_zone")
   )
 })
+
+# a single square around all nests, or far from them
+square <- function(x, y, ...) {
+  m <- cbind(x[c(1, 2, 2, 1)], y[c(1, 1, 2, 2)])
+  sf::st_sf(..., geometry = rNest:::poly_from_xy(m, crs = 4269))
+}
+everywhere <- square(c(-150, -40), c(30, 80), name = "all")
+
+# draws on a null pdf device: no window, no file
+null_device <- function(...) grDevices::pdf(NULL)
+close_devices <- function(n) {
+  while (length(grDevices::dev.list()) > n) grDevices::dev.off()
+}
+
+test_that("active.nest() fails without nests to assign to a region", {
+  expect_error(
+    active.nest(nw, region = "a", nparam = np, progress = FALSE),
+    "No layer or interactive choice"
+  )
+  away <- square(c(0, 1), c(0, 1), name = "away")
+  expect_equal(
+    unclass(run_layer(away)),
+    "No nests found in the layer or first/id attribute with NA labels."
+  )
+  no_coord <- nw
+  no_coord$lat <- NA
+  expect_error(
+    active.nest(no_coord, layer = everywhere, nparam = np, progress = FALSE),
+    "No data"
+  )
+})
+
+test_that("active.nest() warns about regions without a name", {
+  unnamed <- everywhere
+  unnamed$name <- NA_character_
+  for (args in list(list(), list(id = "name"))) {
+    expect_warning(
+      expect_error(
+        do.call(
+          active.nest,
+          c(list(nw, layer = unnamed, nparam = np, progress = FALSE), args)
+        ),
+        "No nests found in the layer"
+      ),
+      "Do not use NA as labels"
+    )
+  }
+})
+
+test_that("active.nest() can show the nests on the layer", {
+  n <- length(grDevices::dev.list())
+  null_device()
+  on.exit(close_devices(n))
+  expect_equal(
+    run_layer(everywhere, locations = TRUE),
+    run_layer(everywhere)
+  )
+})
+
+test_that("active.nest() keeps the nests in the polygon that is drawn", {
+  n <- length(grDevices::dev.list())
+  on.exit(close_devices(n))
+  xy <- unique(nw[!is.na(nw$lon), c("nest_id", "lon", "lat")])
+  cut <- stats::median(xy$lon)
+  west <- cbind(c(-150, cut, cut, -150), c(30, 30, 80, 80)) - 1e-6
+  inside <- sort(xy$nest_id[xy$lon < cut - 1e-6])
+  local_mocked_bindings(
+    draw_poly = function() west,
+    x11 = null_device,
+    map = function(...) plot(c(-150, -40), c(30, 80), type = "n"),
+    locator = function(...) list(x = c(-150, -40), y = c(30, 80))
+  )
+  # on a layer
+  ans <- run_layer(everywhere, int.choice = TRUE, locations = TRUE)
+  expect_equal(sort(ans$id), inside)
+  expect_equal(unique(ans$region), "selected region")
+  # on a map of the world
+  null_device()
+  ans <- active.nest(nw, int.choice = TRUE, nparam = np, progress = FALSE)
+  expect_equal(sort(ans$id), inside)
+})
+
+test_that("active.nest() fails when no nest is in the polygon drawn", {
+  n <- length(grDevices::dev.list())
+  on.exit(close_devices(n))
+  local_mocked_bindings(
+    draw_poly = function() cbind(c(0, 1, 1), c(0, 0, 1)),
+    x11 = null_device
+  )
+  expect_match(
+    unclass(run_layer(everywhere, int.choice = TRUE)),
+    "No nest found for the"
+  )
+})
