@@ -181,6 +181,91 @@
 #' for (ring in split(eco, eco$group)) polygon(ring$long, ring$lat)
 "ecodistrictscsv"
 
+#' Nesting parameters of 379 bird species
+#'
+#' Clutch size and length of the nesting stages of the 379 species with an
+#' account in Rousseu and Drolet (2017). The table has the columns that
+#' [chronology()] and [active.nest()] need, as [nesting_parameters_subset]
+#' does, and can be given to them as `nparam`.
+#'
+#' `clutch`, `cmin`, `laying`, `incub`, `start` and `rearing` are the
+#' parameters printed under the map of each species account (Part 2 of the
+#' report), as a code such as `C3-MC3-I13-R15-Slast-L1`. The accounts are
+#' scanned images, so the codes were read with optical character recognition
+#' (OCR) and range-checked; see
+#' `inst/nesting_parameters/reading_nesting_parameter_ocr.R`.
+#'
+#' The report gives no maximum clutch size: `cmax` comes from BIRDBASE
+#' (Şekercioğlu et al. 2025), matched on the English name of the species, then
+#' on its scientific name. The two sources are independent, and `cmax` is below
+#' `clutch` for three species (`NOBO`, `WTPT` and `WEGR`).
+#'
+#' Codes and names are those of [birdgroupings]. Eight codes of the report are
+#' more recent and were replaced by those of [birdgroupings] (e.g. `WISN`,
+#' Wilson's Snipe, is `COSN`). Species that share an account in the report
+#' (`CAGO` and `CACG`, `WIWR` and `PAWR`, `COFL` and `PSFL`) have one row each,
+#' with the same parameters.
+#'
+#' The report gives no parameters for the Eastern Yellow Wagtail (`EYWA`): only
+#' `cmax` and the names are filled in for this species. The 57 species of
+#' [birdgroupings] without an account are not in the table.
+#'
+#' The seven species of [nesting_parameters_subset] have different values there
+#' for at least one parameter (e.g. `clutch` is 3 for the American Robin here,
+#' and 4 there).
+#'
+#' @format A data frame with 379 rows (one per species, in the taxonomic order
+#' of [birdgroupings]) and 12 variables:
+#' \describe{
+#'   \item{common_name}{English name.}
+#'   \item{clutch}{estimated clutch size (number of eggs), used when the clutch
+#'     size of a nest cannot be inferred from its visits (`C` in the report).}
+#'   \item{cmin}{minimum clutch size: a nest with fewer eggs is assumed to be
+#'     in the laying stage (`MC`).}
+#'   \item{cmax}{maximum clutch size (`clutch_max` in BIRDBASE). It is 9.5 for
+#'     the Green-winged Teal (`GWTE`) and a whole number for the other
+#'     species.}
+#'   \item{laying}{laying interval: number of days between two consecutive
+#'     eggs (`L`).}
+#'   \item{incub}{length of the incubation, in days (`I`).}
+#'   \item{start}{onset of the incubation: number of the egg with which it
+#'     starts (1 for the first egg, 2 for the second, etc.), 998 for the
+#'     penultimate egg or 999 for the last egg (`S1`, `S2`..., `Sblast` and
+#'     `Slast` in the report). It is 999 for 330 species.}
+#'   \item{rearing}{number of days the young spend in the nest (`R`). It is 1
+#'     for the 107 species whose young leave the nest soon after hatching, such
+#'     as the ducks.}
+#'   \item{sp}{4-letter AOU species code (`Species_ID` in [birdgroupings]).}
+#'   \item{scientific_name}{scientific name.}
+#'   \item{nom_commun}{French name.}
+#'   \item{species_code}{4-letter AOU species code, same as `sp`.}
+#' }
+#' @references Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds
+#' in Canada. Canadian Wildlife Service, Technical Report Series No. 533,
+#' Environment and Climate Change Canada, Québec Region, Québec, Canada,
+#' xxii + 314 p. <https://publications.gc.ca/site/eng/9.843360/publication.html>
+#'
+#' Şekercioğlu, Ç.H., K.D. Kittelberger, F.M.M. Mota, A.N. Buxton, N. Orton,
+#' A. DeNiro, E.R. Buechley, J.J. Horns, J.D. Blount, J. Socci and
+#' M.H.C. Neate-Clegg. 2025. BIRDBASE: a global dataset of avian biogeography,
+#' conservation, ecology and life history traits. Scientific Data 12: 1558.
+#' <https://doi.org/10.1038/s41597-025-05615-3>
+#' @source Species accounts of Rousseu and Drolet (2017) and BIRDBASE
+#' v2025-1, downloaded in December 2026; see
+#' `inst/nesting_parameters/export_nesting_parameters.R`.
+#' @seealso [nesting_parameters_subset], [chronology()], [active.nest()],
+#' [birdgroupings]
+#' @examples
+#' head(rNest::nesting_parameters)
+#'
+#' # nesting parameters of the American Robin
+#' vars <- c("clutch", "cmin", "cmax", "laying", "incub", "start", "rearing")
+#' rNest::nesting_parameters[
+#'   rNest::nesting_parameters$species_code == "AMRO",
+#'   vars
+#' ]
+"nesting_parameters"
+
 #' Nesting parameters of seven bird species
 #'
 #' Clutch size and length of the nesting stages of the seven species found in
@@ -237,7 +322,8 @@
 #' Cornell Laboratory of Ornithology; Retrieved from The Birds of North America
 #' Online database, URL: http://bna.birds.cornell.edu/BNA/, AUG 2005.
 #' @source Excerpt of the parameters compiled for Rousseu and Drolet (2017).
-#' @seealso [chronology()], [active.nest()], [nestwatch]
+#' @seealso [nesting_parameters] for the parameters of 379 species,
+#' [chronology()], [active.nest()], [nestwatch]
 #' @examples
 #' vars <- c("sp", "clutch", "laying", "incub", "rearing")
 #' rNest::nesting_parameters_subset[, vars]

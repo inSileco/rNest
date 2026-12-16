@@ -27,6 +27,10 @@
   content is unchanged.
 * New dataset `rnest_results`: the nesting dates published by Birds Canada on
   NatureCounts for 311 species, by ecodistrict.
+* New dataset `nesting_parameters`: the nesting parameters of the 379 species
+  of Rousseu and Drolet (2017), read from the report, with the maximum clutch
+  size of BIRDBASE. It can be given to `chronology()` and `active.nest()` as
+  `nparam`.
 * The help pages of the datasets now describe every column, the sources and the
   known limits of the data.
 

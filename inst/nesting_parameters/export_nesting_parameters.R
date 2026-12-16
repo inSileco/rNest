@@ -94,10 +94,12 @@ if (nrow(low)) {
   )
 }
 
-write.csv(
-  nesting_parameters,
-  "inst/nesting_parameters/nesting_parameters.csv",
-  row.names = FALSE,
-  na = "",
-  fileEncoding = "UTF-8"
-)
+# write.csv(
+#   nesting_parameters,
+#   "inst/nesting_parameters/nesting_parameters.csv",
+#   row.names = FALSE,
+#   na = "",
+#   fileEncoding = "UTF-8"
+# )
+
+save(nesting_parameters, file = "data/nesting_parameters.rda")

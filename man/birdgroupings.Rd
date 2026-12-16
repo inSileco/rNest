@@ -10,8 +10,11 @@ A data frame with 436 rows (one per species, in taxonomic order) and
 \describe{
 \item{Species_ID}{4-letter species code of the American Ornithologists'
 Union (AOU). It is the \code{species_code} of the other datasets.}
-\item{oldSpecies_ID}{former 4-letter code, for the 7 species whose code
-changed (e.g. \code{CANG} for \code{CAGO}); empty otherwise.}
+\item{oldSpecies_ID}{other 4-letter code, for 7 species; empty otherwise.
+Despite the name of the column, it is the newer code for six of them,
+the one printed in Rousseu and Drolet (2017): \code{COGA} (for \code{COMO}),
+\code{WISN} (\code{COSN}), \code{ROPI} (\code{RODO}), \code{BADO} (\code{BDOW}), \code{EWPW} (\code{WPWI}) and
+\code{NESP} (\code{NSTS}). Only \code{CANG} (\code{CAGO}) is a former code.}
 \item{English_Name}{English name.}
 \item{French_Name}{French name.}
 \item{Scientific_Name}{scientific name. The taxonomy is that of the

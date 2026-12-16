@@ -74,6 +74,7 @@ Cornell Laboratory of Ornithology; Retrieved from The Birds of North America
 Online database, URL: http://bna.birds.cornell.edu/BNA/, AUG 2005.
 }
 \seealso{
+\link{nesting_parameters} for the parameters of 379 species,
 \code{\link[=chronology]{chronology()}}, \code{\link[=active.nest]{active.nest()}}, \link{nestwatch}
 }
 \keyword{datasets}
