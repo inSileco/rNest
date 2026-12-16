@@ -13,13 +13,13 @@
 #   (Fed / NFed), e.g. "American Robin  Turdus migratorius  AMRO  Fo/Op - Fed";
 # * the code under the map with the parameters used for the backcalculations,
 #   e.g. "C3-MC3-I13-R15-Slast-L1":
-#     C  estimated clutch size                        -> nestingparameters$clutch
-#     MC minimum clutch size (below = still laying)   -> nestingparameters$cmin
-#     I  incubation period (days)                     -> nestingparameters$incub
-#     R  rearing period in the nest (days)            -> nestingparameters$rearing
-#     S  onset of incubation: S1, S2... (egg number), -> nestingparameters$start
+#     C  estimated clutch size                        -> nesting_parameters_subset$clutch
+#     MC minimum clutch size (below = still laying)   -> nesting_parameters_subset$cmin
+#     I  incubation period (days)                     -> nesting_parameters_subset$incub
+#     R  rearing period in the nest (days)            -> nesting_parameters_subset$rearing
+#     S  onset of incubation: S1, S2... (egg number), -> nesting_parameters_subset$start
 #        Sblast (penultimate egg, 998), Slast (last egg, 999)
-#     L  laying interval (days)                       -> nestingparameters$laying
+#     L  laying interval (days)                       -> nesting_parameters_subset$laying
 #
 # Checks: English names are matched against the report's (text) index of
 # species, codes and scientific names against `birdgroupings`, the parameter
@@ -56,6 +56,9 @@ UPSCALE <- 2
 # OCR settings tried in turn for the header (scale, tesseract page segmentation
 # mode); the reading with the fewest problems is kept.
 HEADER_SETTINGS <- list(c(2, 7), c(3, 7), c(3, 13))
+# Species codes misread by the OCR, checked by eye in the report (as read = as
+# printed). `header_ocr` keeps the reading.
+CODE_FIXES <- c(BINW = "BTNW") # Black-throated Green Warbler, p. 274
 
 # ---- Report -----------------------------------------------------------------
 if (!file.exists(PDF_FILE)) {
@@ -368,6 +371,9 @@ for (i in seq_len(nrow(res))) {
     add_check(i, "English name not found in the index")
   }
 }
+
+misread <- res$species_code %in% names(CODE_FIXES)
+res$species_code[misread] <- unname(CODE_FIXES[res$species_code[misread]])
 
 malformed <- function(x, pattern) is.na(x) | !grepl(pattern, x)
 for (i in which(malformed(res$species_code, "^[A-Z]{4}(/[A-Z]{4})*$"))) {
