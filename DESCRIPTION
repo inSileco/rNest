@@ -1,8 +1,8 @@
 Package: rNest
 Type: Package
 Title: Estimating Nesting Chronology and Breeding Phenology in Birds
-Version: 1.0.0.9003
-Date: 2026-12-15
+Version: 1.0.0.9004
+Date: 2026-12-16
 Authors@R:
     c(
     person(given = "Kevin",
@@ -25,15 +25,18 @@ Authors@R:
     )
 Depends: R (>= 4.2.0)
 Imports:
+    cli,
     dplyr,
     grDevices,
     graphics,
     mapdata,
     maps,
     RColorBrewer,
+    readr,
     rlang,
     sf,
     stats,
+    stringr,
     svMisc,
     tcltk,
     tibble,
@@ -43,10 +46,10 @@ Suggests:
     curl,
     janitor,
     knitr,
+    parallel,
     pdftools,
     readxl,
     rmarkdown,
-    stringr,
     tesseract,
     testthat (>= 3.0.0),
 VignetteBuilder: knitr

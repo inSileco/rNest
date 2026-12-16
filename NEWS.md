@@ -31,6 +31,9 @@
   of Rousseu and Drolet (2017), read from the report, with the maximum clutch
   size of BIRDBASE. It can be given to `chronology()` and `active.nest()` as
   `nparam`.
+* New function `read_nwt_nut_data()` reads the spreadsheet of breeding dates
+  of birds in the Northwest Territories and Nunavut compiled by Coulton and
+  Robertson (2009), used by Rousseu and Drolet (2017).
 * The help pages of the datasets now describe every column, the sources and the
   known limits of the data.
 

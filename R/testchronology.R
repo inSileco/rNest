@@ -51,7 +51,6 @@ testchronology <- function(info, data, active, layingdetect = layingdetect) {
   )
   seq <- rep(NA, nrow(temp))
   seq[!is.na(temp$STAGE)] <- seqtemp
-  # stringsAsFactors = TRUE was the default before R 4.0
   res <- cbind(temp, inf, seq, stringsAsFactors = TRUE)
   res <- res[, c(
     "species_code",
@@ -221,7 +220,6 @@ testchronology <- function(info, data, active, layingdetect = layingdetect) {
               )
               backward <- min(x1, x2, x3)
               maxerror <- forward + backward + 1
-              #
             }
             if (all(obs %in% c("-", "nest", "incubation", "active"))) {
               winc <- which(obs == "incubation")
@@ -302,11 +300,7 @@ testchronology <- function(info, data, active, layingdetect = layingdetect) {
               } else {
                 x1 <- 999
               }
-              #if(any(wact)){
-              #	x2<-jul[match("young",stage)]-jul[max(wact)]-1
-              #}else{
               x2 <- 999
-              #}
               x3 <- ifelse(
                 !is.na(lnest),
                 jul[which(!is.na(stage))[1]] - lnest - 1,
