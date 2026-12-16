@@ -13,7 +13,7 @@
 #' menus and buttons.
 #'
 #' The interface uses the datasets of the package: the NestWatch data
-#' ([nestwatch]), the nesting parameters ([nestingparameters]), the bird
+#' ([nestwatch]), the nesting parameters ([nesting_parameters_subset]), the bird
 #' groupings ([birdgroupings]), the ecodistricts ([ecodistrictscsv]), and the
 #' predictions ([predictions], [specodistricts]). They are read from the
 #' package (`rNest::nestwatch`, ...) and no longer copied to the global

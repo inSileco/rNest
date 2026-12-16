@@ -13,9 +13,9 @@
   pipe and the `.data` pronoun). Results are unchanged and are still returned
   as data frames.
 * Datasets are lazy-loaded (`LazyData: true`) and the package reads them as
-  `rNest::nestwatch`, `rNest::nestingparameters`, etc. `chronology()` and
+  `rNest::nestwatch`, `rNest::nesting_parameters_subset`, etc. `chronology()` and
   `active.nest()` with `nparam = NULL` now use the package's
-  `nestingparameters` instead of a copy in the global environment, and
+  `nesting_parameters_subset` instead of a copy in the global environment, and
   `rNest()`/`rNid()` no longer load the datasets into the global environment.
 * `chronology(rel.flex = NULL)` now adjusts the incubation and the rearing in
   proportion to their lengths, as documented, instead of failing.
@@ -23,6 +23,8 @@
   without eggs is now estimated without this code. `chronology()` gives a
   warning, and `active.nest()` reports it in the column `warning`. Estimates of
   other nests are unchanged.
+* The dataset `nestingparameters` is renamed `nesting_parameters_subset`. Its
+  content is unchanged.
 * New dataset `rnest_results`: the nesting dates published by Birds Canada on
   NatureCounts for 311 species, by ecodistrict.
 * The help pages of the datasets now describe every column, the sources and the

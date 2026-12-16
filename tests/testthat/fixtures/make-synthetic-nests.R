@@ -11,10 +11,10 @@
 
 out <- file.path("tests", "testthat", "fixtures")
 
-# The species of rNest::nestingparameters all have start = 999 and laying = 1.
-# These cover the other cases: start on the last egg (999), on the one before
-# (998) or on the nth egg; one or two days between eggs; precocial species
-# (rearing = 1); a single egg; and missing parameters.
+# The species of rNest::nesting_parameters_subset all have start = 999 and
+# laying = 1. These cover the other cases: start on the last egg (999), on the
+# one before (998) or on the nth egg; one or two days between eggs; precocial
+# species (rearing = 1); a single egg; and missing parameters.
 params <- read.csv(
   text = "
 species_code,clutch,cmin,cmax,laying,incub,start,rearing

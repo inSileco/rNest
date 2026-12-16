@@ -24,7 +24,7 @@ Information on how to use the interface is partly contained in the different
 menus and buttons.
 
 The interface uses the datasets of the package: the NestWatch data
-(\link{nestwatch}), the nesting parameters (\link{nestingparameters}), the bird
+(\link{nestwatch}), the nesting parameters (\link{nesting_parameters_subset}), the bird
 groupings (\link{birdgroupings}), the ecodistricts (\link{ecodistrictscsv}), and the
 predictions (\link{predictions}, \link{specodistricts}). They are read from the
 package (\code{rNest::nestwatch}, ...) and no longer copied to the global

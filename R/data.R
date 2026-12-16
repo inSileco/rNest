@@ -31,8 +31,11 @@
 #' \describe{
 #'   \item{Species_ID}{4-letter species code of the American Ornithologists'
 #'     Union (AOU). It is the `species_code` of the other datasets.}
-#'   \item{oldSpecies_ID}{former 4-letter code, for the 7 species whose code
-#'     changed (e.g. `CANG` for `CAGO`); empty otherwise.}
+#'   \item{oldSpecies_ID}{other 4-letter code, for 7 species; empty otherwise.
+#'     Despite the name of the column, it is the newer code for six of them,
+#'     the one printed in Rousseu and Drolet (2017): `COGA` (for `COMO`),
+#'     `WISN` (`COSN`), `ROPI` (`RODO`), `BADO` (`BDOW`), `EWPW` (`WPWI`) and
+#'     `NESP` (`NSTS`). Only `CANG` (`CAGO`) is a former code.}
 #'   \item{English_Name}{English name.}
 #'   \item{French_Name}{French name.}
 #'   \item{Scientific_Name}{scientific name. The taxonomy is that of the
@@ -236,8 +239,9 @@
 #' @source Excerpt of the parameters compiled for Rousseu and Drolet (2017).
 #' @seealso [chronology()], [active.nest()], [nestwatch]
 #' @examples
-#' rNest::nestingparameters[, c("sp", "clutch", "laying", "incub", "rearing")]
-"nestingparameters"
+#' vars <- c("sp", "clutch", "laying", "incub", "rearing")
+#' rNest::nesting_parameters_subset[, vars]
+"nesting_parameters_subset"
 
 #' Nest visits from Project NestWatch
 #'
@@ -320,8 +324,8 @@
 #'   \item{warning}{reason why the chronology could not be estimated, `NA`
 #'     otherwise.}
 #'   \item{len_active}{theoretical number of days during which the nest is
-#'     active, from the [nestingparameters] of the species (laying, incubation
-#'     and rearing).}
+#'     active, from the [nesting_parameters_subset] of the species (laying,
+#'     incubation and rearing).}
 #'   \item{span_error}{uncertainty of the estimated dates: number of days over
 #'     which the chronology can be shifted and still agree with the visits. 1
 #'     means that only one chronology is possible.}
@@ -332,7 +336,7 @@
 #' Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
 #' Canadian Wildlife Service, Technical Report Series No. 533.
 #' @source Project NestWatch, Bird Studies Canada (now Birds Canada).
-#' @seealso [active.nest()], [chronology()], [nestingparameters]
+#' @seealso [active.nest()], [chronology()], [nesting_parameters_subset]
 #' @examples
 #' nests <- rNest::nestwatch
 #' nests[1:5, c("nest_id", "species_code", "date", "eggs", "young")]

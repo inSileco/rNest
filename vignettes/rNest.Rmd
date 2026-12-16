@@ -33,12 +33,12 @@ nestwatch[1:5, c("nest_id", "species_code", "date", "eggs", "young")]
 ```
 
 The second one gives the nesting parameters of each species: clutch size,
-length of laying, incubation and rearing, etc. `nestingparameters` holds them
+length of laying, incubation and rearing, etc. `nesting_parameters_subset` holds them
 for the species in `nestwatch`:
 
 ```{r}
-nestingparameters <- rNest::nestingparameters
-nestingparameters[, c("species_code", "clutch", "laying", "incub", "rearing")]
+nesting_parameters_subset <- rNest::nesting_parameters_subset
+nesting_parameters_subset[, c("species_code", "clutch", "laying", "incub", "rearing")]
 ```
 
 ## The chronology of one nest
@@ -48,7 +48,7 @@ are the estimated initiation date (first egg) and fledging date:
 
 ```{r}
 nest <- nestwatch[nestwatch$nest_id == 43359, ]
-chronology(nest, nparam = nestingparameters)[1:2]
+chronology(nest, nparam = nesting_parameters_subset)[1:2]
 ```
 
 ## Many nests at once
@@ -57,7 +57,7 @@ chronology(nest, nparam = nestingparameters)[1:2]
 selected by species (`sp`), year (`year`) or region (`layer`, `region`):
 
 ```{r}
-nests <- active.nest(nestwatch, nparam = nestingparameters, progress = FALSE)
+nests <- active.nest(nestwatch, nparam = nesting_parameters_subset, progress = FALSE)
 nests[, c("sp", "id", "initiation", "fledging", "warning")]
 ```
 

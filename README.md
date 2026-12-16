@@ -8,6 +8,8 @@
 
 This package was initialy based on private data from the Project NestWatch database and only an excerpt is given as an example in this version. In its current version, the package can mostly be used to backcalculate first egg and nest departure dates from a set of nest observations and nesting parameters of species invloved. The user has to provide his on data.
 
+
+
 ## Installation
 
 ```r
@@ -22,8 +24,8 @@ nest visits and the nesting parameters of each species:
 
 ```r
 data(nestwatch)
-data(nestingparameters)
-nests <- active.nest(nestwatch, nparam = nestingparameters, progress = FALSE)
+data(nesting_parameters_subset)
+nests <- active.nest(nestwatch, nparam = nesting_parameters_subset, progress = FALSE)
 nests[, c("sp", "id", "initiation", "fledging", "warning")]
 ```
 

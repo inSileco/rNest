@@ -67,8 +67,8 @@ a layer is given.}
 \item{warning}{reason why the chronology could not be estimated, \code{NA}
 otherwise.}
 \item{len_active}{theoretical number of days during which the nest is
-active, from the \link{nestingparameters} of the species (laying, incubation
-and rearing).}
+active, from the \link{nesting_parameters_subset} of the species (laying,
+incubation and rearing).}
 \item{span_error}{uncertainty of the estimated dates: number of days over
 which the chronology can be shifted and still agree with the visits. 1
 means that only one chronology is possible.}
@@ -111,6 +111,6 @@ Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
 Canadian Wildlife Service, Technical Report Series No. 533.
 }
 \seealso{
-\code{\link[=active.nest]{active.nest()}}, \code{\link[=chronology]{chronology()}}, \link{nestingparameters}
+\code{\link[=active.nest]{active.nest()}}, \code{\link[=chronology]{chronology()}}, \link{nesting_parameters_subset}
 }
 \keyword{datasets}

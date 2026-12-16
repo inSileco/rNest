@@ -3,7 +3,7 @@
 #' Used to estimate the nesting chronology from observations to a single nest.
 #'
 #' When no nesting parameters are available ( `nparam = NULL` ), nesting
-#' parameters from the database [nestingparameters] are used.
+#' parameters from the database [nesting_parameters_subset] are used.
 #'
 #' @param dat A [data.frame()] containing observations for a single
 #' nest with column names : nest_id, species_code, date, eggs, young and
@@ -124,7 +124,7 @@ chronology <- function(
     if (!is.null(nparam)) {
       species <- nparam
     } else {
-      species <- rNest::nestingparameters
+      species <- rNest::nesting_parameters_subset
     }
     spinfo <- which(species$sp == dat$species_code[1])
     if (length(spinfo) != 1) {
