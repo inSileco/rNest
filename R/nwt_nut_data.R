@@ -65,7 +65,7 @@
 #'
 #' Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
 #' Canadian Wildlife Service, Technical Report Series No. 533, Environment and
-#' Climate Change Canada, Québec Region, Québec, Canada, xxii + 314 p.
+#' Climate Change Canada, Qu\u00E9bec Region, Qu\u00E9bec, Canada, xxii + 314 p.
 #' <https://publications.gc.ca/site/eng/9.843360/publication.html>
 #'
 #' @seealso [nestwatch], [chronology()]
@@ -108,8 +108,8 @@ read_nwt_nut_data <- function(path) {
 
   # Dates are text, with French month names (e.g. "1981-juin-12").
   months <- c(
-    "janv", "févr", "mars", "avr", "mai", "juin",
-    "juil", "août", "sept", "oct", "nov", "déc"
+    "janv", "f\u00E9vr", "mars", "avr", "mai", "juin",
+    "juil", "ao\u00FBt", "sept", "oct", "nov", "d\u00E9c"
   )
   # English names are compared without case, spaces or punctuation.
   plain <- function(x) gsub("[^a-z]", "", tolower(x))

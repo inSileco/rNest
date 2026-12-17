@@ -13,6 +13,9 @@ reference:
   - title: User interface
     contents:
       - rNest
+  - title: Reading nest records
+    contents:
+      - read_nwt_nut_data
   - title: Data
     contents:
       - nestwatch
