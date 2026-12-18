@@ -65,7 +65,7 @@
 #'
 #' Rousseu, F. and B. Drolet. 2017. The nesting phenology of birds in Canada.
 #' Canadian Wildlife Service, Technical Report Series No. 533, Environment and
-#' Climate Change Canada, Qu\u00E9bec Region, Qu\u00E9bec, Canada, xxii + 314 p.
+#' Climate Change Canada, \enc{Québec}{Quebec} Region, \enc{Québec}{Quebec}, Canada, xxii + 314 p.
 #' <https://publications.gc.ca/site/eng/9.843360/publication.html>
 #'
 #' @seealso [nestwatch], [chronology()]
